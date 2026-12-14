@@ -9,7 +9,7 @@ A Shader Editor study of painted plaster and its deterioration after years of da
 - Use procedural shader nodes exclusively: no image textures or Python scripts.
 - Use real-world spatial scales where practical.
 
-This is a living document. The instructions below describe the initial proposed setup; visual verification is still pending. Later stages are a roadmap, not completed experiments.
+This is a living document. Initial colour and bump networks have been inspected in Blender; refined settings and later stages remain proposed.
 
 ## 1. Dry painted plaster
 
@@ -64,6 +64,8 @@ Color Ramp.Color          → Principled BSDF.Base Color
 Principled BSDF.BSDF      → Material Output.Surface
 ```
 
+![Initial colour variation network](diagrams/01-colour-variation.svg)
+
 Noise Texture settings:
 
 | Parameter | Value |
@@ -83,7 +85,7 @@ Color Ramp settings:
 | Darker paint | 0.0 | `#C9C2B3` |
 | Lighter paint | 1.0 | `#DDD7CB` |
 
-Use Linear interpolation. The Color Ramp connection replaces the initial constant Base Color.
+Use Linear interpolation. The Color Ramp connection replaces the initial constant Base Color. Select each triangular stop, open its colour field, enter the eight-digit hex value (C9C2B3FF or DDD7CBFF), and press Enter. The selected marker may appear white; verify the assigned colour by reopening the colour field. The subtle gradient is intentional.
 
 #### Why Object coordinates?
 
@@ -98,13 +100,58 @@ The wall should appear warm ivory, with gentle, irregular colour variations. It 
 - [ ] Record any parameter adjustments.
 - [ ] Insert screenshot of the wall and node graph after verification.
 
-### 1.5. Subsequent dry-wall stages (planned)
+### 1.5. Surface irregularities — Bump mapping
+
+Even carefully finished painted plaster contains small surface irregularities. Model these with a procedural height field:
+
+$h(\mathbf r)=aN(s\mathbf r)$
+
+Here r is position in object coordinates, N is three-dimensional noise, s is its spatial scale, and a is a nominal height amplitude. Bump mapping perturbs the shading normal using local height differences; it does not modify mesh geometry.
+
+#### Shader implementation
+
+Add a second Noise Texture and a Bump node. Reuse the existing Texture Coordinate node.
+
+![Initial colour and bump network](diagrams/02-surface-relief.svg)
+
+| Output | Input |
+|---|---|
+| Texture Coordinate — Object | Second Noise Texture — Vector |
+| Second Noise Texture — Factor | Bump — Height |
+| Bump — Normal | Principled BSDF — Normal |
+
+Set the second noise to 3D, Detail 2, Roughness 0.5, Distortion 0; leave Invert disabled on Bump. The initial noise scales 5 and 500 correspond to approximate characteristic lengths of 20 cm and 2 mm on the metre-scale wall, not exact wavelengths.
+
+#### Experimental exaggeration
+
+| Parameter | Initial proposal | Exaggerated test proposal | Refined proposal |
+|---|---:|---:|---:|
+| Noise Scale | 500 | 50 | 150 |
+| Bump Strength | 0.3 | 1.0 | 0.18 |
+| Bump Distance | 0.001 | 0.02 | 0.003 |
+| BSDF Roughness | 0.85 | 0.5 | 0.85 |
+
+The initial node screenshot showed the proposed bump settings but BSDF Roughness was actually 0.5. Relief was difficult to see at the original viewing angle. For diagnosis, exaggerate the effect and inspect close up.
+
+1. Maximize the 3D viewport with Ctrl+Space (View → Area → Toggle Maximize Area).
+2. Select Front View (Numpad 1; View → Viewpoint → Front).
+3. Frame Selected (Numpad period; View → Frame Selected).
+4. Zoom considerably, then orbit slightly in Material Preview.
+
+#### Observations — 14 December 2026
+
+The close-up screenshot showed clearly visible fine relief. The user confirmed that the texture was observable. The apparent directional streaking may be related to perspective and illumination; the isotropic noise network has no deliberate directional scaling. The exact numerical settings at the time of this close-up have not been confirmed.
+
+Noise Scale controls characteristic feature size, Distance controls the nominal height scale, and Strength controls the intensity of the normal perturbation. Their interaction with viewing distance and illumination determines perceived relief.
+
+The refined configuration remains to be verified. No claim is made that the numerical parameters are measured physical properties.
+
+### 1.6. Subsequent dry-wall stages (planned)
 
 1. Directional noise for painting traces.
 2. Procedural roughness variation.
-3. Bump mapping for plaster irregularities.
-4. Finer bump mapping for paint grain.
-5. Evaluate the result under grazing and diffuse illumination.
+3. Finer bump mapping for paint grain.
+4. Evaluate the result under grazing and diffuse illumination.
 
 Each stage will receive exact node connections, parameters, rationale and observations after experimentation.
 
@@ -129,4 +176,4 @@ The effects will share the exposure field but need not increase monotonically wi
 
 ### 2026-12-14 — Initial design
 
-Defined the two related materials and the first dry-wall colour network. Blender viewport results and subsequent shader stages have not yet been recorded.
+Defined the two related materials and the first dry-wall colour network. The initial shader network was inspected and relief became visible in a close-up. Refined bump settings remain to be tested. Screenshots are not yet stored in the repository.
