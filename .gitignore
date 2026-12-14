@@ -1,0 +1,8 @@
+# Blender backup files
+*.blend[0-9]*
+*.blend@
+
+# Temporary files
+*.tmp
+*~
+.DS_Store
