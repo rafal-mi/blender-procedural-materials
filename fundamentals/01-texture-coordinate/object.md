@@ -1,0 +1,100 @@
+# Object
+
+## Mathematical definition
+
+Let $W$ denote world coordinates and $R$ the reference object coordinate system. When the Object field is empty, $R$ is the shaded object's local frame; otherwise it is the selected reference object's frame.
+
+Use column vectors and the convention {}^W M_R$ for the matrix mapping coordinates from $R$ to $W$:
+
+$$
+{}^W M_R=\begin{pmatrix}A&\mathbf b\\\mathbf 0^T&1\end{pmatrix}.
+$$
+
+Here $A$ is the invertible linear part (rotation, scale and potentially shear), and $\mathbf b$ is translation.
+
+$$
+{}^W\mathbf p=A\,{}^R\mathbf p+\mathbf b.
+$$
+
+Subtract translation and apply the inverse linear map:
+
+$$
+\boxed{\mathbf T(P)=A^{-1}({}^W\mathbf p-\mathbf b)}
+$$
+
+In homogeneous coordinates,
+
+$$
+\begin{pmatrix}\mathbf T(P)\\1\end{pmatrix}
+=({}^W M_R)^{-1}
+\begin{pmatrix}{}^W\mathbf p\\1\end{pmatrix}.
+$$
+
+There is no bounding-box normalization.
+
+## Experiment 1: default plane
+
+Create a default XY plane with identity transform. Connect Object directly to Surface, leaving the reference field empty.
+
+Prediction: $\mathbf T(P)=(x,y,0)^T$. Viewed from above, upper left is green, upper right red/green, lower left black and lower right red. Negative channel values are not distinguishable numerically in this display.
+
+Observation: all four regions appeared as predicted, with no visible blue.
+
+## Experiment 2: Object Mode versus Edit Mode
+
+In Object Mode translate along global Z by $a$. The world position becomes $(x,y,a)^T$ and the reference translation is $(0,0,a)^T$. The inverse map cancels the translation: $\mathbf T(P')=(x,y,0)^T$.
+
+Observation: moving the plane in Object Mode left the colour field unchanged.
+
+In Edit Mode select all vertices and move them by one unit along local Z (for the unrotated plane, G Z 1). The reference frame does not move. The output becomes $(x,y,1)^T$.
+
+Observation: a blue component appeared throughout the plane.
+
+Restore both mesh geometry and object transform before the following experiments.
+
+## Experiment 3: independent reference frame
+
+In Object Mode add Empty → Plain Axes at the world origin, with identity rotation and unit scale. Select the plane and assign the Empty in the Texture Coordinate Object field. Move the Empty using G Z -1.
+
+$$
+A=I,\quad\mathbf b=(0,0,-1)^T,\qquad
+\mathbf T(P)=(x,y,1)^T.
+$$
+
+Observation: the stationary plane acquired a blue component. The coordinate field and mesh geometry can be transformed independently.
+
+## Experiment 4: reference scaling
+
+Select the Empty in Object Mode. Clear its location (Alt+G), then uniformly scale it by 2 from unit scale (S 2).
+
+$$
+A=2I,\quad\mathbf b=0,\qquad
+\mathbf T(P)=(x/2,y/2,0)^T.
+$$
+
+Observation: the plane appeared darker, its quadrant boundaries remained stationary and the blue component disappeared. This corroborates inverse scaling qualitatively.
+
+## Experiment 5: reference rotation
+
+Select the Empty in Object Mode, clear its scale (Alt+S) and rotate about global Z by 90 degrees (R Z 90), starting from zero rotation.
+
+$$
+A=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},
+\quad A^{-1}=A^T,
+\qquad \mathbf T(P)=(y,-x,0)^T.
+$$
+
+| World quadrant | Predicted visible colour |
+|---|---|
+| Upper left | Red and green |
+| Upper right | Red |
+| Lower left | Green |
+| Lower right | Black |
+
+Observation: the colour field rotated counterclockwise by 90 degrees with the geometry stationary. The four regions agreed with the prediction.
+
+## Conclusion
+
+Translation, scaling and rotation follow from the inverse affine mapping. Our visual experiments corroborate the model but do not constitute precise numerical measurements of socket values. Shader compilation and pointwise debugging are topics for later investigation.
+
+Reference: [Blender Texture Coordinate node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html).
