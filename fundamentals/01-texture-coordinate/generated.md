@@ -117,7 +117,15 @@ $$
 \mathbf T(P)=(T_1(P),T_2(P),T_3(P))^T.
 $$
 
-The symbols $p_i$, $c_i$ and $s_i$ denote the components of the local position, texture-space centre and texture-space half-extents, respectively, in the order X, Y, Z. The lower corner of the texture-space box has local position $\mathbf c-\mathbf s$. Subtract that corner's coordinates from $\mathbf p$, then divide each component by its corresponding full extent $2s_i$:
+Throughout this section, we use numerical indices for the components of all three vectors:
+
+$
+\mathbf p=(p_1,p_2,p_3)^T,\qquad
+\mathbf c=(c_1,c_2,c_3)^T,\qquad
+\mathbf s=(s_1,s_2,s_3)^T.
+$
+
+Indices 1, 2 and 3 correspond to the local X, Y and Z axes, respectively. The lower corner of the texture-space box has local position $\mathbf c-\mathbf s$. Subtract that corner's coordinates from $\mathbf p$, then divide each component by its corresponding full extent $2s_i$:
 
 $$
 T_i(P)=\frac{p_i-c_i+s_i}{2s_i}
@@ -127,18 +135,18 @@ $$
 Explicitly,
 
 $$
-T_1=\frac{x-c_x}{2s_x}+\frac12,\quad
-T_2=\frac{y-c_y}{2s_y}+\frac12,\quad
-T_3=\frac{z-c_z}{2s_z}+\frac12.
+T_1(P)=\frac{p_1-c_1}{2s_1}+\frac12,\quad
+T_2(P)=\frac{p_2-c_2}{2s_2}+\frac12,\quad
+T_3(P)=\frac{p_3-c_3}{2s_3}+\frac12.
 $$
 
 Define the diagonal scaling matrix
 
 $$
 D=\begin{pmatrix}
-1/(2s_x)&0&0\\
-0&1/(2s_y)&0\\
-0&0&1/(2s_z)
+1/(2s_1)&0&0\\
+0&1/(2s_2)&0\\
+0&0&1/(2s_3)
 \end{pmatrix}.
 $$
 
