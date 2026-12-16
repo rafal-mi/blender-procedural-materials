@@ -119,11 +119,11 @@ $$
 
 Throughout this section, we use numerical indices for the components of all three vectors:
 
-$
+$$
 \mathbf p=(p_1,p_2,p_3)^T,\qquad
 \mathbf c=(c_1,c_2,c_3)^T,\qquad
 \mathbf s=(s_1,s_2,s_3)^T.
-$
+$$
 
 Indices 1, 2 and 3 correspond to the local X, Y and Z axes, respectively. The lower corner of the texture-space box has local position $\mathbf c-\mathbf s$. Subtract that corner's coordinates from $\mathbf p$, then divide each component by its corresponding full extent $2s_i$:
 
