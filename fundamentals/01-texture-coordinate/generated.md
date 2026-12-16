@@ -40,11 +40,15 @@ $$
 
 Its full dimensions are $2s_x,2s_y,2s_z$. Blender calls the centre Location and the half-extents Size in its Texture Space settings.
 
-With Auto Texture Space enabled, Blender derives these parameters from the geometric bounding box. For our ordinary examples, $\mathbf c=\mathbf c_B$, and each nonzero geometric half-extent of ordinary size is preserved. A zero half-extent is replaced by 1 Blender unit. This prevents division by zero. Very small nonzero extents also have implementation-specific safeguards, outside our present examples. With automatic calculation disabled, the box can be specified independently of the geometry.
+With Auto Texture Space enabled, Blender derives these parameters from the geometric bounding box. For our ordinary examples, $\mathbf c=\mathbf c_B$, and each nonzero geometric half-extent of ordinary size is preserved. A zero half-extent is replaced by 1 Blender unit. This prevents division by zero. More precisely, the cited implementation replaces a positive half-extent smaller than $10^{-5}$ with $10^{-5}$. These safeguards are outside our present examples. With automatic calculation disabled, the box can be specified independently of the geometry.
 
 See the [manual on texture space](https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/uv_texture_spaces.html) and the implementation function [BKE_mesh_texspace_calc in mesh.cc](https://projects.blender.org/blender/blender/src/branch/main/source/blender/blenkernel/intern/mesh.cc). The zero-extent rule is an implementation detail, not a theorem of geometry.
 
 ## 4. Examples of the two boxes
+
+![Plane, sphere and cylinder inside their texture-space boxes](images/texture-space-examples.svg)
+
+*Figure 1. Schematic illustration of the mesh (blue) and texture-space box (wireframe). For the plane the geometric bounding box is the blue square itself; for the sphere and cylinder the two boxes coincide. The drawings are not viewport captures.*
 
 All examples assume Auto Texture Space, centred meshes, no deformation, and local dimensions (not Object Mode scale).
 
@@ -102,7 +106,14 @@ The sphere and cylinder are theoretical predictions for subsequent Blender exper
 
 ## 5. Mathematical definition of Generated
 
-Translate the lower corner to zero and divide by the full extent:
+The **Generated output socket** of the **Texture Coordinate node** supplies a three-component vector. For the undeformed mesh considered here, this defines a function from the surface $S$ into three-dimensional coordinate space:
+
+$
+\mathbf T:S\longrightarrow\mathbb R^3,\qquad
+\mathbf T(P)=(T_1(P),T_2(P),T_3(P))^T.
+$
+
+The symbols $p_i$, $c_i$ and $s_i$ denote the components of the local position, texture-space centre and texture-space half-extents, respectively, in the order X, Y, Z. The lower corner of the texture-space box has local position $\mathbf c-\mathbf s$. Subtract that corner's coordinates from $\mathbf p$, then divide each component by its corresponding full extent $2s_i$:
 
 $$
 T_i(P)=\frac{p_i-c_i+s_i}{2s_i}
@@ -117,7 +128,17 @@ T_2=\frac{y-c_y}{2s_y}+\frac12,\quad
 T_3=\frac{z-c_z}{2s_z}+\frac12.
 $$
 
-With $D=\operatorname{diag}(1/(2s_x),1/(2s_y),1/(2s_z))$,
+Define the diagonal scaling matrix
+
+$
+D=\begin{pmatrix}
+1/(2s_x)&0&0\\
+0&1/(2s_y)&0\\
+0&0&1/(2s_z)
+\end{pmatrix}.
+$
+
+Then
 
 $$
 \mathbf T(P)=D(\mathbf p-\mathbf c)+\tfrac12(1,1,1)^T.
@@ -125,7 +146,7 @@ $$
 
 This is an affine transformation. The manual describes Generated coordinates as originating from undeformed mesh positions and texture space; these equations are our mathematical formulation of that normalization.
 
-## Experiment 1: default XY plane
+## 6. Experiment 1: default XY plane
 
 For the default plane, $x,y\in[-1,1]$ and $z=0$. With a centred default texture space and nonzero Z half-extent, the prediction is
 
@@ -133,13 +154,35 @@ $$
 \mathbf T(P)=((x+1)/2,(y+1)/2,1/2)^T.
 $$
 
-Connect Generated directly to Surface. In top view, the expected lower-left, lower-right, upper-left and upper-right vectors are respectively $(0,0,0.5)$, $(1,0,0.5)$, $(0,1,0.5)$ and $(1,1,0.5)$.
+**Procedure**
 
-Observed: blue, pink/magenta, turquoise and pale beige respectively. The constant blue contribution explains the absence of pure green. These are display colours, not numerical readings.
+1. In Object Mode, create a default plane (Add → Mesh → Plane). Leave its geometry and object transformations unchanged.
+2. Open the Shader Editor, create a material, and delete the Principled BSDF node. Retain the Material Output node.
+3. Add a Texture Coordinate node.
+4. Connect the **Generated output socket** of the **Texture Coordinate node** to the **Surface input socket** of the **Material Output node**.
+5. In the 3D Viewport select Material Preview and Top view (Numpad 7).
 
-## Experiment 2: Separate XYZ
+![Texture Coordinate Generated output connected to Material Output Surface input](images/generated-nodes.svg)
 
-Connect Generated to Separate XYZ, then each scalar output in turn to Surface. The node implements the projections $\pi_i(\mathbf v)=v_i$.
+*Figure 2. Schematic node configuration.*
+
+The purple vector output supplies $(T_1,T_2,T_3)$. Blender's implicit conversion to the green shader input treats the vector components as RGB values and uses an emission shader. The displayed colours are affected by colour management; they are not direct numerical readings. See [socket type conversions](https://docs.blender.org/manual/en/latest/interface/controls/nodes/parts.html).
+
+**Prediction.** In top view, the expected lower-left, lower-right, upper-left and upper-right vectors are respectively $(0,0,0.5)$, $(1,0,0.5)$, $(0,1,0.5)$ and $(1,1,0.5)$.
+
+**Observation.** Blue, pink/magenta, turquoise and pale beige respectively.
+
+![Observed Generated coordinate colours on the default XY plane](images/generated-plane-viewport.png)
+
+*Figure 3. Actual Material Preview result from the original experiment, cropped and reduced in resolution.* The constant blue contribution explains the absence of pure green. These are display colours, not numerical readings.
+
+## 7. Experiment 2: Separate XYZ
+
+Add a **Separate XYZ node** in the Shader Editor. Connect the Generated output socket of the Texture Coordinate node to the Vector input socket of the Separate XYZ node. Connect the X output socket of Separate XYZ to the Surface input socket of Material Output. Repeat for Y and Z individually, replacing the previous link.
+
+![Separate XYZ node configuration with Z connected to Surface](images/separate-xyz-nodes.svg)
+
+*Figure 4. Schematic node configuration for isolating Z.* The node implements the projections $\pi_i(\mathbf v)=v_i$.
 
 | Output | Prediction | Observation |
 |---|---|---|
@@ -147,16 +190,20 @@ Connect Generated to Separate XYZ, then each scalar output in turn to Surface. T
 | Y | Vertical grayscale gradient | Confirmed visually |
 | Z | Uniform nonzero gray | Confirmed visually |
 
-The exact value 0.5 remains to be tested numerically. Connect Z to Math Subtract (second operand 0.5), then Math Absolute, then Math Greater Than with a small tolerance such as 0.00001. A black result is consistent with the residual being within tolerance, not proof of exact equality.
+![Predicted grayscale distributions for X, Y and Z](images/generated-components.svg)
+
+*Figure 5. Schematic predictions, not Blender screenshots. The observations were confirmed by the experimenter in chat; individual screenshot captures have not been supplied.*
+
+The exact value 0.5 remains to be tested numerically. Connect the Z output socket of Separate XYZ to the first Value input socket of a Math node set to Subtract, with its second Value input set to 0.5. Connect its Value output socket to the Value input socket of a second Math node set to Absolute. Connect that node's Value output socket to the first Value input socket of a third Math node set to Greater Than, with the second Value input set to 0.00001. Finally, connect its Value output socket to the Surface input socket of Material Output. A black result is consistent with the residual being within tolerance, not proof of exact equality.
 
 
-## 6. Predictions for the additional meshes
+## 8. Predictions for the additional meshes
 
 For the sphere the mapping is $\mathbf T(P)=((x+1)/2,(y+1)/2,(z+1)/2)^T$. At the north pole it returns $(0.5,0.5,1)^T$, at the south pole $(0.5,0.5,0)^T$.
 
 For the depth-4 cylinder it is $\mathbf T(P)=((x+1)/2,(y+1)/2,(z+2)/4)^T$. The bottom rim has $T_3=0$, the top rim $T_3=1$, and the central cross-section $T_3=0.5$.
 
-To inspect the actual boxes, enable Texture Space in Object Properties → Viewport Display and inspect Location and Size in Object Data Properties → Texture Space. Compare the geometric bounds using the Bounds display (Box). Use an oblique view to distinguish the plane from its texture-space cube. Then connect Generated → Surface and Separate XYZ → Surface as in the original experiments.
+To inspect the actual boxes, enable Texture Space in Object Properties → Viewport Display and inspect Location and Size in Object Data Properties → Texture Space. Compare the geometric bounds using the Bounds display (Box). Use an oblique view to distinguish the plane from its texture-space cube. Repeat the node connections specified in Sections 6 and 7 for each mesh. Record the displayed texture-space Location and Size, the colour field, and the isolated Z component. These experiments have not yet been performed.
 
 
 ## References
