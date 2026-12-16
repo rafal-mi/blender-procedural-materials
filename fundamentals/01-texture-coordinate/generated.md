@@ -40,7 +40,7 @@ $$
 
 Its full dimensions are $2s_x,2s_y,2s_z$. Blender calls the centre Location and the half-extents Size in its Texture Space settings.
 
-With Auto Texture Space enabled, Blender derives these parameters from the geometric bounding box. For our ordinary examples, $\mathbf c=\mathbf c_B$, and each nonzero geometric half-extent of ordinary size is preserved. A zero half-extent is replaced by 1 Blender unit. This prevents division by zero. More precisely, the cited implementation replaces a positive half-extent smaller than $10^{-5}$ with $10^{-5}$. These safeguards are outside our present examples. With automatic calculation disabled, the box can be specified independently of the geometry.
+In this chapter, we use Blender's default texture-space settings, under which Blender derives these parameters from the geometric bounding box. For our ordinary examples, $\mathbf c=\mathbf c_B$, and each nonzero geometric half-extent of ordinary size is preserved. A zero half-extent is replaced by 1 Blender unit. This prevents division by zero. More precisely, the cited implementation replaces a positive half-extent smaller than $10^{-5}$ with $10^{-5}$. These safeguards are outside our present examples.
 
 See the [manual on texture space](https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/uv_texture_spaces.html) and the implementation function [BKE_mesh_texspace_calc in mesh.cc](https://projects.blender.org/blender/blender/src/branch/main/source/blender/blenkernel/intern/mesh.cc). The zero-extent rule is an implementation detail, not a theorem of geometry.
 
@@ -50,7 +50,7 @@ See the [manual on texture space](https://docs.blender.org/manual/en/5.2/modelin
 
 *Figure 1. Schematic illustration of the mesh (blue) and texture-space box (wireframe). For the plane the geometric bounding box is the blue square itself; for the sphere and cylinder the two boxes coincide. The drawings are not viewport captures.*
 
-All examples assume Auto Texture Space, centred meshes, no deformation, and local dimensions (not Object Mode scale).
+All examples assume the default texture-space settings, centred meshes, no deformation, and local dimensions (not Object Mode scale).
 
 ### 4.1 Default XY plane
 
@@ -62,7 +62,7 @@ $$
 
 The geometric centre is $(0,0,0)^T$, full extents $(2,2,0)^T$, and half-extents $(1,1,0)^T$.
 
-The automatic texture-space centre and half-extents are
+The resulting texture-space centre and half-extents are
 
 $$
 \mathbf c=(0,0,0)^T,\qquad \mathbf s=(1,1,1)^T.
