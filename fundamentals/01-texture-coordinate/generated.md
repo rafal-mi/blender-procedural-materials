@@ -88,7 +88,11 @@ Both centres are zero, both full extents are $(2,2,2)^T$, and both half-extents 
 
 ### 4.3 Cylinder with radius 1 and depth 4
 
-Choose a cylinder with 32 vertices per circular rim, centred at the origin and aligned with local Z. Its two rims lie at $z=-2$ and $z=2$. The polygonal rims attain the axial X and Y extrema of -1 and +1 (up to rounding).
+Blender's default cylinder has radius 1 and depth 2, so its local Z interval is $[-1,1]$ (see [primitive_cylinder_add in the Blender Python API](https://docs.blender.org/api/dev/bpy.ops.mesh.html)). We deliberately choose a non-default depth of 4, while retaining radius 1, to demonstrate that the texture-space box need not be a cube and that normalization can use different scale factors along different axes.
+
+In Object Mode, place the 3D Cursor at the world origin (Shift+S → Cursor to World Origin). Add a cylinder (Add → Mesh → Cylinder), then immediately open Adjust Last Operation (F9). Set Vertices to 32, Radius to 1, Depth to 4, Align to World, Location to (0,0,0) and Rotation to (0,0,0). Leave the object scale at (1,1,1). The depth must be a mesh dimension, not an Object Mode scaling operation.
+
+For a cylinder of depth $d$ centred at the origin and aligned with local Z, its two rims lie at $z=-d/2$ and $z=d/2$. With $d=4$, our two rims therefore lie at $z=-2$ and $z=2$. The polygonal rims attain the axial X and Y extrema of -1 and +1 (up to rounding).
 
 $$
 B=[-1,1]\times[-1,1]\times[-2,2],\qquad B_T=B.
