@@ -112,10 +112,10 @@ The sphere and cylinder are theoretical predictions for subsequent Blender exper
 
 The **Generated output socket** of the **Texture Coordinate node** supplies a three-component vector. For the undeformed mesh considered here, this defines a function from the surface $S$ into three-dimensional coordinate space:
 
-$
+$$
 \mathbf T:S\longrightarrow\mathbb R^3,\qquad
 \mathbf T(P)=(T_1(P),T_2(P),T_3(P))^T.
-$
+$$
 
 The symbols $p_i$, $c_i$ and $s_i$ denote the components of the local position, texture-space centre and texture-space half-extents, respectively, in the order X, Y, Z. The lower corner of the texture-space box has local position $\mathbf c-\mathbf s$. Subtract that corner's coordinates from $\mathbf p$, then divide each component by its corresponding full extent $2s_i$:
 
@@ -134,13 +134,13 @@ $$
 
 Define the diagonal scaling matrix
 
-$
+$$
 D=\begin{pmatrix}
 1/(2s_x)&0&0\\
 0&1/(2s_y)&0\\
 0&0&1/(2s_z)
 \end{pmatrix}.
-$
+$$
 
 Then
 
