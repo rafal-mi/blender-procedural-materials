@@ -1,0 +1,210 @@
+# Generated — beyond default settings
+
+This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
+
+**Status:** mathematical predictions and reproducible experiments awaiting verification in Blender. Actual viewport captures and measured results will be added after the experiments.
+
+## 1. Three quantities
+
+Let $P$ be a point on the undeformed mesh surface $S$. Use numerical indices 1, 2 and 3 corresponding to the local X, Y and Z axes:
+
+$$
+\mathbf p=(p_1,p_2,p_3)^T,\qquad
+\mathbf c=(c_1,c_2,c_3)^T,\qquad
+\mathbf s=(s_1,s_2,s_3)^T.
+$$
+
+Here $\mathbf p$ is the local position of $P$, $\mathbf c$ is the centre of the texture-space box, and $\mathbf s$ contains its positive half-extents.
+
+The geometric bounding box $B$ and texture-space box $B_T$ were defined in the preceding chapter. The formula for the Generated output socket of the Texture Coordinate node is
+
+$$
+T_i(P)=\frac{p_i-c_i}{2s_i}+\frac12,\qquad i=1,2,3.
+$$
+
+We distinguish the normalization formula from the rule for choosing the centre and half-extents. The default rule derives them from the mesh's local geometric bounding box. Manual texture-space settings allow them to be chosen independently.
+
+This chapter considers ordinary meshes with no modifiers, instancing, parenting or animation. All texture-space half-extents are positive and well away from numerical safeguards.
+
+## 2. Common experimental setup
+
+Create a fresh default plane at the world origin, in the XY plane, with Object Mode location and rotation zero and scale one. Use the same material for all experiments, and duplicate the original plane or undo changes between tests. Avoid overlapping planes in the viewport.
+
+1. In the Shader Editor, create a material, delete the Principled BSDF node, add a Texture Coordinate node and retain the Material Output node.
+2. Connect the Generated output socket of the Texture Coordinate node to the Surface input socket of the Material Output node.
+3. Select Material Preview and Top view (Numpad 7).
+
+![Generated output connected to Surface input](images/generated-nodes.svg)
+
+When an experiment calls for isolating a single component, connect the Generated output socket of Texture Coordinate to the Vector input socket of a Separate XYZ node, then connect the specified X, Y or Z output socket of Separate XYZ to the Surface input socket of Material Output.
+
+![Separate XYZ node setup with Z selected](images/separate-xyz-nodes.svg)
+
+The default plane has local coordinates $p_1,p_2\in[-1,1]$ and $p_3=0$. Its default texture-space centre is zero and its half-extents are $(1,1,1)^T$. Its initial colour field corresponds to
+
+$$
+\mathbf T(P)=((p_1+1)/2,(p_2+1)/2,1/2)^T.
+$$
+
+The node diagrams are schematic; the actual baseline viewport result is documented in the preceding chapter. All following colour predictions are qualitative because of colour management.
+
+## 3. Manual texture space
+
+Open Object Data Properties → Texture Space. The **Auto Texture Space** checkbox controls whether Blender calculates the centre and half-extents from the geometry.
+
+Disable this checkbox. The **Location** fields specify the centre, and the **Size** fields specify the half-extents. These settings are expressed in the mesh's local coordinates. Enable Texture Space in the object's Viewport Display settings if you want to inspect the box around the mesh.
+
+For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged.
+
+### 3.1 Moving the texture-space box
+
+Let the box's centre change from $\mathbf c$ to $\mathbf c+\mathbf a$, where $\mathbf a$ is a translation in local coordinates. Its half-extents remain fixed. Then
+
+$$
+T'_i(P)=\frac{p_i-c_i-a_i}{2s_i}+\frac12
+=T_i(P)-\frac{a_i}{2s_i}.
+$$
+
+Experiment: set Location to $(0,0,-0.5)^T$ and Size to $(1,1,1)^T$.
+
+The mesh still has $p_3=0$. The box now extends along Z from -1.5 to 0.5, so the plane lies three quarters of the way from its lower to its upper Z boundary:
+
+$$
+T'_3(P)=\frac{0-(-0.5)}{2}+\frac12=\frac34.
+$$
+
+**Prediction:** the blue component increases everywhere. Isolate Z with Separate XYZ: the plane remains uniformly gray, with an increased linear scalar value (from 0.5 to 0.75).
+
+### 3.2 Changing the size of the box
+
+Restore Location to $(0,0,0)^T$. Set Size to $(2,1,1)^T$.
+
+The texture-space interval along local X is now $[-2,2]$, while the mesh still spans $[-1,1]$. Consequently,
+
+$$
+T'_1(P)=\frac{p_1}{4}+\frac12.
+$$
+
+The left edge has value 0.25, the centre 0.5, and the right edge 0.75. Compare with the default values 0, 0.5 and 1.
+
+**Prediction:** when X is isolated using Separate XYZ, the horizontal gradient has a smaller range. The mesh remains stationary.
+
+### 3.3 When the mesh extends outside the texture-space box
+
+Set Location to zero and Size to $(0.5,1,1)^T$. The box now spans only $[-0.5,0.5]$ along local X.
+
+$$
+T'_1(P)=p_1+\frac12.
+$$
+
+The left and right edges are predicted to return -0.5 and 1.5, respectively. Thus the mathematical normalization is not itself a clamping operation. This prediction is to be tested rather than inferred from the final RGB display.
+
+For a simple test, connect the X output socket of Separate XYZ to the first Value input socket of a Math node set to Greater Than. Set the second Value input to 1, and connect the Math node's Value output socket to the Surface input socket of Material Output. The predicted white region is the strip with $p_1>0.5$.
+
+## 4. Object Mode transformations
+
+Return to the fresh default plane, with automatic texture space enabled.
+
+Let $W$ denote the world coordinate system and $O$ the local object coordinate system. The object transformation relates their coordinates:
+
+$$
+{}^W\mathbf p=A\,\mathbf p+\mathbf b.
+$$
+
+Here the vector $\mathbf p$ denotes the coordinates of the point in $O$, $A$ is the linear part of the object transformation (rotation and scale for the examples below), and $\mathbf b$ is its world-space translation. The Generated formula depends on the local position, not on the world position.
+
+When the object is transformed in Object Mode, its local mesh and local texture space are not changed by the ordinary unapplied transformation. Thus the prediction for a corresponding mesh point is
+
+$$
+\mathbf T'(P')=\mathbf T(P).
+$$
+
+$P'$ denotes the point after the object transformation.
+
+### 4.1 Scaling
+
+In Object Mode, press S, X, 2, Enter. The transformation doubles world-space X coordinates, but the mesh's local X interval remains $[-1,1]$. Its texture-space half-extents remain $(1,1,1)^T$.
+
+**Prediction:** the plane becomes twice as wide; the same colour distribution stretches along with it. The left edge still has $T_1=0$ and the right edge $T_1=1$.
+
+### 4.2 Translation and rotation
+
+On separate fresh copies, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode.
+
+**Prediction:** the whole colour field moves or rotates along with the mesh. The numerical Generated coordinates at corresponding mesh points do not change.
+
+## 5. Changes to the mesh in Edit Mode
+
+Use a fresh default plane with automatic texture space enabled. In Edit Mode, select all vertices (A). Use the median-point pivot and global axes; the plane's object transformation is the identity.
+
+### 5.1 Scaling the mesh along X
+
+Press S, X, 2, Enter in Edit Mode, and return to Object Mode.
+
+Unlike the Object Mode operation, the local geometry now changes. A corresponding point has $p'_1=2p_1$. With automatic texture space, $c'_1=0$ and $s'_1=2$.
+
+$$
+T'_1(P')=\frac{2p_1}{2\cdot2}+\frac12
+=\frac{p_1}{2}+\frac12=T_1(P).
+$$
+
+**Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local geometry and the automatically calculated box both scale. Inspect the object scale and the texture-space Size to distinguish the two procedures.
+
+### 5.2 Translating the mesh along Z
+
+Press G, Z, 1, Enter in Edit Mode, then return to Object Mode. The mesh now lies in the local plane $p'_3=1$. The automatic texture-space centre follows the geometric bounding box, so $c'_3=1$, and the zero-thickness rule gives $s'_3=1$.
+
+$$
+T'_3(P')=\frac{1-1}{2}+\frac12=\frac12.
+$$
+
+**Prediction:** the blue component stays unchanged. This contrasts with the Object output socket, studied separately, which reports the mesh's local position when no reference object is selected.
+
+### 5.3 Repeating the Edit Mode scaling with a fixed box
+
+Start with another fresh default plane. Disable Auto Texture Space and set Location to zero and Size to $(1,1,1)^T$. Scale the mesh in Edit Mode along X by a factor of 2.
+
+Now $p'_1=2p_1$, but $s'_1=1$ remains fixed:
+
+$$
+T'_1(P')=p_1+\frac12.
+$$
+
+**Prediction:** the coordinate field changes with respect to the corresponding mesh points. The mesh grows while the texture-space box remains stationary. The left and right edges are predicted to have values -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
+
+## 6. Applying object scale
+
+Start with a fresh default plane with automatic texture space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
+
+Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. The world-space shape is unchanged. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
+
+$$
+T'_1(P')=\frac{2p_1}{4}+\frac12=T_1(P).
+$$
+
+**Prediction:** the colour field remains unchanged. Inspect the object scale and the texture-space Size before and after applying the scale. This result is limited to this automatic-texture-space example; applying transformations with manual texture-space settings is not addressed here.
+
+## 7. Summary of predicted results
+
+Each row refers to a separate experiment starting with the baseline plane, except Apply Scale, which follows Object Mode scaling.
+
+| Operation | Local position changes? | Local texture-space box changes? | Generated field at corresponding points changes? |
+|---|---|---|---|
+| Move or resize texture space manually | No | Yes | Yes |
+| Unapplied Object Mode scale, translation or rotation | No | No | No |
+| Edit Mode X scale, automatic box | Yes | Yes | No |
+| Edit Mode Z translation, automatic box | Yes | Yes | No |
+| Edit Mode X scale, fixed manual box | Yes | No | Yes |
+| Apply positive X scale, automatic box | Yes | Yes | No |
+
+The table is a set of predictions for the specified experiments, not a universal rule for arbitrary mesh edits. In particular, changing the shape or orientation of a mesh in its local frame can change its bounding box in a more complicated way.
+
+## 8. Experimental record
+
+For each experiment, record the Blender version, the object transformation values, texture-space Location and Size, the node setup, a viewport capture, and whether the predicted coordinate field is observed. Use threshold tests where colours alone do not distinguish numerical values.
+
+## References
+
+- [Blender Manual — UVs and Texture Space](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/uv_texture_spaces.html)
+- [Blender Manual — Texture Coordinate node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html)
+- [Blender Manual — Apply](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html)
