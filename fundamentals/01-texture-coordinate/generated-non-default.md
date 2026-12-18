@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** mathematical predictions and reproducible experiments awaiting verification in Blender. Actual viewport captures and measured results will be added after the experiments.
+**Status:** Experiment 3.1 has been verified qualitatively in Blender. The numerical predictions have not yet been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -65,15 +65,35 @@ T'_i(P)=\frac{p_i-c_i-a_i}{2s_i}+\frac12
 =T_i(P)-\frac{a_i}{2s_i}.
 $$
 
-Experiment: set Location to $(0,0,-0.5)^T$ and Size to $(1,1,1)^T$.
+Experiment: with Auto Texture Space disabled, begin with Location $(0,0,0)^T$ and Size $(1,1,1)^T$. Then change only Location Z to -0.5.
 
-The mesh still has $p_3=0$. The box now extends along Z from -1.5 to 0.5, so the plane lies three quarters of the way from its lower to its upper Z boundary:
+For every point $P$ on the stationary XY plane, $p_3=0$. Its other two coordinates are not needed to calculate $T'_3(P)$. The box now extends along Z from -1.5 to 0.5, so the plane lies three quarters of the way from its lower to its upper Z boundary:
 
 $$
 T'_3(P)=\frac{0-(-0.5)}{2}+\frac12=\frac34.
 $$
 
 **Prediction:** the blue component increases everywhere. Isolate Z with Separate XYZ: the plane remains uniformly gray, with an increased linear scalar value (from 0.5 to 0.75).
+
+**Observation:** the following four Material Preview captures show the node connections and texture-space settings before and after the translation. Auto Texture Space is disabled throughout, and all three Size fields remain 1.
+
+![Generated vector before translation](images/generated-3-1-rgb-before.webp)
+
+*Location Z = 0. The complete Generated vector is displayed; the predicted third component is 0.5.*
+
+![Generated vector after translation](images/generated-3-1-rgb-after.webp)
+
+*Location Z = -0.5. The complete Generated vector is displayed; the predicted third component is 0.75.*
+
+![Isolated Z component before translation](images/generated-3-1-z-before.webp)
+
+*Location Z = 0. The Z output socket of Separate XYZ is connected to the Surface input socket of Material Output. The plane is uniformly gray.*
+
+![Isolated Z component after translation](images/generated-3-1-z-after.webp)
+
+*Location Z = -0.5. The plane remains uniformly gray but becomes lighter.*
+
+The observations corroborate the predicted increase of the third component across the stationary plane. The screenshots do not independently establish the numerical values 0.5 and 0.75, because the displayed brightness is affected by colour management. The Blender version and object transformation values are not visible in these captures.
 
 ### 3.2 Changing the size of the box
 
