@@ -190,7 +190,7 @@ Return to the fresh default plane, with automatic texture space enabled.
 Let $W$ denote the world coordinate system and $O$ the local object coordinate system. The object transformation relates their coordinates:
 
 $$
-{}^W\mathbf p=A\,\mathbf p+\mathbf b.
+{}^W\mathbf p=A\mathbf p+\mathbf b.
 $$
 
 Here the vector $\mathbf p$ denotes the coordinates of the point in $O$, $A$ is the linear part of the object transformation (rotation and scale for the examples below), and $\mathbf b$ is its world-space translation. The Generated formula depends on the local position, not on the world position.
