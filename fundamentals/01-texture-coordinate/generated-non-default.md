@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1 and 3.2 have been verified qualitatively in Blender. The numerical predictions have not yet been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1 and 3.2 have been verified qualitatively in Blender. Experiment 3.3 has been verified visually; threshold tests for out-of-range values are pending. The numerical predictions have not yet been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -139,15 +139,37 @@ The captures corroborate the prediction qualitatively. The exact numerical endpo
 
 ### 3.3 When the mesh extends outside the texture-space box
 
-Set Location to zero and Size to $(0.5,1,1)^T$. The box now spans only $[-0.5,0.5]$ along local X.
+With Auto Texture Space disabled, begin with Location zero and Size $(1,1,1)^T$. Change only Size X to 0.5. The box now spans only $[-0.5,0.5]$ along local X.
 
-$$
+$
 T'_1(P)=p_1+\frac12.
-$$
+$
 
 The left and right edges are predicted to return -0.5 and 1.5, respectively. Thus the mathematical normalization is not itself a clamping operation. This prediction is to be tested rather than inferred from the final RGB display.
 
-For a simple test, connect the X output socket of Separate XYZ to the first Value input socket of a Math node set to Greater Than. Set the second Value input to 1, and connect the Math node's Value output socket to the Surface input socket of Material Output. The predicted white region is the strip with $p_1>0.5$.
+**Observation:** the following Material Preview captures show the mesh with Location zero and Auto Texture Space disabled throughout.
+
+![Generated vector before resizing](images/generated-3-3-rgb-before.webp)
+
+*Size X = 1. The complete Generated vector is displayed.*
+
+![Generated vector after resizing](images/generated-3-3-rgb-after.webp)
+
+*Size X = 0.5. The colour variation along local X is more pronounced.*
+
+![Isolated X component before resizing](images/generated-3-3-x-before.webp)
+
+*Size X = 1. The X output socket of Separate XYZ is connected to the Surface input socket of Material Output.*
+
+![Isolated X component after resizing](images/generated-3-3-x-after.webp)
+
+*Size X = 0.5. A black strip occupies approximately one quarter of the plane along local X.*
+
+The black strip is consistent with the region $p_1<-0.5$, where the formula predicts negative first-component values. However, the grayscale display cannot distinguish negative values from zero, nor establish whether the first component exceeds 1. The images therefore do not establish whether the Generated output is clamped. The Blender version and object transformation values are not visible in these captures.
+
+**Threshold tests (pending):** For a simple test, connect the X output socket of Separate XYZ to the first Value input socket of a Math node set to Greater Than. Set the second Value input to 1, and connect the Math node's Value output socket to the Surface input socket of Material Output. The predicted white region is the strip with $p_1>0.5$, occupying one quarter of the plane. If the node clamps its output to at most 1, the entire plane would instead be black.
+
+Repeat with the Math node set to Less Than and its second Value input set to 0. The predicted white region is now the strip with $p_1<-0.5$, also occupying one quarter of the plane. If the first component is clamped to at least 0, the entire plane would be black. These tests distinguish out-of-range socket values from clamping in the display, independently of exact displayed brightness.
 
 ## 4. Object Mode transformations
 
