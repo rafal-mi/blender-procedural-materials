@@ -141,10 +141,9 @@ The captures corroborate the prediction qualitatively. The exact numerical endpo
 
 With Auto Texture Space disabled, begin with Location zero and Size $(1,1,1)^T$. Change only Size X to 0.5. The box now spans only $[-0.5,0.5]$ along local X.
 
-$
+$$
 T'_1(P)=p_1+\frac12.
-$
-
+$$
 The left and right edges are predicted to return -0.5 and 1.5, respectively. Thus the mathematical normalization is not itself a clamping operation. This prediction is to be tested rather than inferred from the final RGB display.
 
 **Observation:** the following Material Preview captures show the mesh with Location zero and Auto Texture Space disabled throughout.
