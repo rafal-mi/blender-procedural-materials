@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiment 3.1 has been verified qualitatively in Blender. The numerical predictions have not yet been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1 and 3.2 have been verified qualitatively in Blender. The numerical predictions have not yet been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -97,7 +97,7 @@ The observations corroborate the predicted increase of the third component acros
 
 ### 3.2 Changing the size of the box
 
-Restore Location to $(0,0,0)^T$. Set Size to $(2,1,1)^T$.
+Restore Location to $(0,0,0)^T$ and Size to $(1,1,1)^T$, with Auto Texture Space disabled. Then change only Size X to 2.
 
 The texture-space interval along local X is now $[-2,2]$, while the mesh still spans $[-1,1]$. Consequently,
 
@@ -105,9 +105,37 @@ $$
 T'_1(P)=\frac{p_1}{4}+\frac12.
 $$
 
-The left edge has value 0.25, the centre 0.5, and the right edge 0.75. Compare with the default values 0, 0.5 and 1.
+The predicted values of the first component are:
+
+| Local coordinate $p_1$ | Before ($s_1=1$) | After ($s_1=2$) |
+|---:|---:|---:|
+| -1 | 0 | 0.25 |
+| 0 | 0.5 | 0.5 |
+| 1 | 1 | 0.75 |
+
+The range of the first component shrinks from $[0,1]$ to $[0.25,0.75]$. The second and third components are unchanged.
 
 **Prediction:** when X is isolated using Separate XYZ, the horizontal gradient has a smaller range. The mesh remains stationary.
+
+**Observation:** the following Material Preview captures show the stationary mesh with Location zero and Auto Texture Space disabled throughout. Only Size X changes.
+
+![Generated vector before resizing](images/generated-3-2-rgb-before.webp)
+
+*Size X = 1. The complete Generated vector is displayed.*
+
+![Generated vector after resizing](images/generated-3-2-rgb-after.webp)
+
+*Size X = 2. The colour variation along local X is reduced.*
+
+![Isolated X component before resizing](images/generated-3-2-x-before.webp)
+
+*Size X = 1. The X output socket of Separate XYZ is connected to the Surface input socket of Material Output. The gradient extends from a dark edge to a light edge.*
+
+![Isolated X component after resizing](images/generated-3-2-x-after.webp)
+
+*Size X = 2. The grayscale gradient has visibly reduced contrast, consistent with the predicted narrower range.*
+
+The captures corroborate the prediction qualitatively. The exact numerical endpoints are not measured by this comparison; displayed grayscale values depend on colour management. The Blender version and object transformation values are not visible in these captures.
 
 ### 3.3 When the mesh extends outside the texture-space box
 
