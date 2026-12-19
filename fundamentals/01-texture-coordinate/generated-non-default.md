@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1–5.2 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1–5.3 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -403,7 +403,25 @@ The plane fits exactly across the texture-space box along X. The predicted range
 
 A visible difference in the extent of the blue region is observed. The combined colour visualization does not establish the numerical ranges.
 
-**Follow-up test (pending):** to verify the predicted ranges, with Size X = 1, use the Greater Than 1 and Less Than 0 tests from Section 3.3, first in Edit Mode, then in Object Mode without changing the mesh or texture-space settings. Repeat with Size X = 2. The mathematical model predicts two complementary outer quarter strips for Size X = 1 and an entirely black plane for both tests with Size X = 2. The exact behaviour and its possible dependence on the editing mode remain to be verified.
+**Additional tests in Edit Mode:** with Auto Texture Space disabled and Location zero, connect the Generated output socket of Texture Coordinate to the Vector input socket of Separate XYZ. First connect the X output socket of Separate XYZ directly to the Surface input socket of Material Output. Then connect X to the Value input socket of a Greater Than Math node with Threshold = 1 and connect its Value output socket to the Surface input socket of Material Output. Repeat both connections for Size X = 1 and Size X = 2, without changing the scaled mesh.
+
+![Isolated X component with Size X 1](images/generated-5-3-x-size-one.webp)
+
+*Size X = 1. The first Generated component is displayed directly.*
+
+![Greater Than 1 with Size X 1](images/generated-5-3-greater-than-one-size-one.webp)
+
+*Size X = 1. The Greater Than comparison is true on the positive-X quarter of the plane.*
+
+![Isolated X component with Size X 2](images/generated-5-3-x-size-two.webp)
+
+*Size X = 2. The first Generated component is displayed directly.*
+
+![Greater Than 1 with Size X 2](images/generated-5-3-greater-than-one-size-two.webp)
+
+*Size X = 2. No light strip appears: the comparison is false across the displayed plane.*
+
+The orange Edit Mode selection overlay tints the dark and light regions. With Size X = 1, the formula predicts $T'_1(P')>1$ when $p'_1>1$. With Size X = 2, it predicts no such region. Both observations agree with these predictions and establish that the manually specified Size X affects Generated coordinates in Edit Mode. The exact numerical endpoints and the Less Than 0 tests have not been independently verified here. No Object Mode comparison was performed in this series.
 
 ## 6. Applying object scale
 
