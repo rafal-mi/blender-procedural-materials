@@ -377,7 +377,31 @@ The second and third components remain unchanged, but $\mathbf T'\circ\varphi\ne
 
 *Without changing the mesh again, manually set Size X to 2.*
 
-For the last two captures, the mesh's local X interval is $[-2,2]$. With Auto Texture Space disabled, Size X specifies the half-extent $s'_1$. The predicted first-component ranges are $[-0.5,1.5]$ for Size X = 1 and $[0,1]$ for Size X = 2. The experimenter observes a visible difference in the extent of the blue region. Although this is consistent with a change in the first component (which is displayed as red), the combined colour visualization does not establish the numerical range.
+In both of the last two screenshots, the geometric bounding box of the scaled plane is
+
+$$
+B'=[-2,2]\times[-1,1]\times\{0\}.
+$$
+
+With Auto Texture Space disabled, the two texture-space boxes are:
+
+**Size X = 1 (second screenshot):**
+
+$$
+B'_T=[-1,1]\times[-1,1]\times[-1,1].
+$$
+
+The plane extends beyond the texture-space box along X. The predicted range of the first Generated component is $[-0.5,1.5]$.
+
+**Size X = 2 (third screenshot):**
+
+$$
+B'_T=[-2,2]\times[-1,1]\times[-1,1].
+$$
+
+The plane fits exactly across the texture-space box along X. The predicted range of the first Generated component is $[0,1]$.
+
+A visible difference in the extent of the blue region is observed. The combined colour visualization does not establish the numerical ranges.
 
 **Follow-up test (pending):** to verify the predicted ranges, with Size X = 1, use the Greater Than 1 and Less Than 0 tests from Section 3.3, first in Edit Mode, then in Object Mode without changing the mesh or texture-space settings. Repeat with Size X = 2. The mathematical model predicts two complementary outer quarter strips for Size X = 1 and an entirely black plane for both tests with Size X = 2. The exact behaviour and its possible dependence on the editing mode remain to be verified.
 
