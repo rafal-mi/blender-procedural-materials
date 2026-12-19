@@ -352,7 +352,7 @@ The second and third components remain unchanged. The mesh's local X interval do
 
 *Without changing the mesh again, manually set Size X to 2.*
 
-For the last two captures, the mesh's local X interval is $[-2,2]$. If the displayed Size X is used as the effective half-extent $s'_1$, the predicted first-component ranges are $[-0.5,1.5]$ for Size X = 1 and $[0,1]$ for Size X = 2. The experimenter observes a visible difference in the extent of the blue region. Although this is consistent with a change in the first component (which is displayed as red), the combined colour visualization does not establish the numerical range or whether the effective half-extent equals the displayed Size X in Edit Mode.
+For the last two captures, the mesh's local X interval is $[-2,2]$. With Auto Texture Space disabled, Size X specifies the half-extent $s'_1$. The predicted first-component ranges are $[-0.5,1.5]$ for Size X = 1 and $[0,1]$ for Size X = 2. The experimenter observes a visible difference in the extent of the blue region. Although this is consistent with a change in the first component (which is displayed as red), the combined colour visualization does not establish the numerical range.
 
 **Follow-up test (pending):** to verify the predicted ranges, with Size X = 1, use the Greater Than 1 and Less Than 0 tests from Section 3.3, first in Edit Mode, then in Object Mode without changing the mesh or texture-space settings. Repeat with Size X = 2. The mathematical model predicts two complementary outer quarter strips for Size X = 1 and an entirely black plane for both tests with Size X = 2. The exact behaviour and its possible dependence on the editing mode remain to be verified.
 
