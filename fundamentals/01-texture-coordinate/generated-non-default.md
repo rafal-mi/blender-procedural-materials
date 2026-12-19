@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1–3.3 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1–3.3 and 4.1–4.2 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -197,7 +197,7 @@ $$
 
 The Generated formula depends on the local position, not on the world position.
 
-When the object is transformed in Object Mode, let $S'$ denote the resulting surface in world space and $P'$ the point corresponding to $P$ after the transformation. Let $\mathbf T'$ denote the Generated mapping on $S'$. The ordinary unapplied transformation leaves the local coordinates of corresponding points and the local texture-space parameters unchanged. Therefore
+When the object is transformed in Object Mode, let $S'$ denote the resulting surface and $P'$ the point corresponding to $P$ after the transformation. Let $\mathbf T'$ denote the Generated mapping on $S'$. The ordinary unapplied transformation leaves the local coordinates of corresponding points and the local texture-space parameters unchanged. Therefore
 
 $$
 \mathbf T'(P')=\mathbf T(P).
@@ -209,11 +209,15 @@ In Object Mode, press S, X, 2, Enter. The transformation doubles world-space X c
 
 **Prediction:** the plane becomes twice as wide; the same colour distribution stretches along with it. The left edge still has $T_1=0$ and the right edge $T_1=1$.
 
+**Observation:** the visual result agreed with the prediction.
+
 ### 4.2 Translation and rotation
 
 On separate fresh copies, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode.
 
 **Prediction:** the whole colour field moves or rotates along with the mesh. The numerical Generated coordinates at corresponding mesh points do not change.
+
+**Observation:** both the translation and rotation experiments agreed visually with the prediction.
 
 ## 5. Changes to the mesh in Edit Mode
 
