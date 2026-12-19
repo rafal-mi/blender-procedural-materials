@@ -16,13 +16,15 @@ $$
 
 Here $\mathbf p$ is the local position of $P$, $\mathbf c$ is the centre of the texture-space box, and $\mathbf s$ contains its positive half-extents.
 
-The geometric bounding box $B$ and texture-space box $B_T$ were defined in the preceding chapter. The formula for the Generated output socket of the Texture Coordinate node is
+The geometric bounding box $B$ and texture-space box $B_T$ were defined in the preceding chapter. Let $\mathbf T:S\to\mathbb R^3$ denote the mapping supplied by the Generated output socket of the Texture Coordinate node and let $T_i(P)$ be its $i$-th component. The component formula is
 
 $$
 T_i(P)=\frac{p_i-c_i}{2s_i}+\frac12,\qquad i=1,2,3.
 $$
 
 We distinguish the normalization formula from the rule for choosing the centre and half-extents. The default rule derives them from the mesh's local geometric bounding box. Manual texture-space settings allow them to be chosen independently.
+
+Throughout the experiments, unprimed symbols refer to the state before the specified change. Primed symbols refer to the state after that change. Let $S'$ be the resulting mesh surface and $P'\in S'$ the point corresponding to $P\in S$. Let $\mathbf T':S'\to\mathbb R^3$ denote the Generated mapping after the change, with components $T'_i$. The vectors $\mathbf p'$, $\mathbf c'$ and $\mathbf s'$ denote the resulting local position, texture-space centre and half-extents, respectively.
 
 This chapter considers ordinary meshes with no modifiers, instancing, parenting or animation. All texture-space half-extents are positive and well away from numerical safeguards.
 
@@ -54,7 +56,7 @@ Open Object Data Properties → Texture Space. The **Auto Texture Space** checkb
 
 Disable this checkbox. The **Location** fields specify the centre, and the **Size** fields specify the half-extents. These settings are expressed in the mesh's local coordinates. Enable Texture Space in the object's Viewport Display settings if you want to inspect the box around the mesh.
 
-For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged.
+For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged. Therefore $S'=S$ and $P'=P$; we write $\mathbf T'(P)$ for the Generated mapping with the new texture-space parameters.
 
 ### 3.1 Moving the texture-space box
 
@@ -187,21 +189,19 @@ Repeat with the Math node set to Less Than and its Threshold input set to 0. The
 
 Return to the fresh default plane, with automatic texture space enabled.
 
-Let $W$ denote the world coordinate system and $O$ the local object coordinate system. The object transformation relates their coordinates:
+Let $W$ denote the world coordinate system and $O$ the local object coordinate system. For a point $P$ on the mesh, let $\mathbf p$ denote its coordinates in $O$ and let ${}^W\mathbf p$ denote its coordinates in $W$. Let $A$ be the linear part of the object transformation (rotation and scale for the examples below), and $\mathbf b$ its world-space translation. The object transformation relates the two coordinate vectors:
 
 $$
 {}^W\mathbf p=A\mathbf p+\mathbf b.
 $$
 
-Here the vector $\mathbf p$ denotes the coordinates of the point in $O$, $A$ is the linear part of the object transformation (rotation and scale for the examples below), and $\mathbf b$ is its world-space translation. The Generated formula depends on the local position, not on the world position.
+The Generated formula depends on the local position, not on the world position.
 
-When the object is transformed in Object Mode, its local mesh and local texture space are not changed by the ordinary unapplied transformation. Thus the prediction for a corresponding mesh point is
+When the object is transformed in Object Mode, let $S'$ denote the resulting surface in world space and $P'$ the point corresponding to $P$ after the transformation. Let $\mathbf T'$ denote the Generated mapping on $S'$. The ordinary unapplied transformation leaves the local coordinates of corresponding points and the local texture-space parameters unchanged. Therefore
 
 $$
 \mathbf T'(P')=\mathbf T(P).
 $$
-
-$P'$ denotes the point after the object transformation.
 
 ### 4.1 Scaling
 
@@ -258,7 +258,7 @@ $$
 
 Start with a fresh default plane with automatic texture space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
 
-Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. The world-space shape is unchanged. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
+Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. The world-space surface is unchanged, so $S'=S$ and $P'=P$ in world space, even though their local coordinate representations change. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
 
 $$
 T'_1(P')=\frac{2p_1}{4}+\frac12=T_1(P).
