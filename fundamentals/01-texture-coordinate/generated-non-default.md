@@ -24,7 +24,24 @@ $$
 
 We distinguish the normalization formula from the rule for choosing the centre and half-extents. The default rule derives them from the mesh's local geometric bounding box. Manual texture-space settings allow them to be chosen independently.
 
-Throughout the experiments, unprimed symbols refer to the state before the specified change. Primed symbols refer to the state after that change. Let $S'$ be the resulting mesh surface and $P'\in S'$ the point corresponding to $P\in S$. Let $\mathbf T':S'\to\mathbb R^3$ denote the Generated mapping after the change, with components $T'_i$. The vectors $\mathbf p'$, $\mathbf c'$ and $\mathbf s'$ denote the resulting local position, texture-space centre and half-extents, respectively; $p'_i$, $c'_i$ and $s'_i$ are their respective $i$-th components.
+Let $S'$ denote the mesh surface resulting from an operation, and let $\varphi:S\to S'$ denote the transformation that maps each original surface point to its corresponding point on the resulting surface. For every $P\in S$, write
+
+$$
+P'=\varphi(P).
+$$
+
+Let $\mathbf T':S'\to\mathbb R^3$ denote the Generated mapping on the resulting surface, with components $T'_i$. Let $\mathbf p'$ denote the local coordinates of $P'$, and let $\mathbf c'$ and $\mathbf s'$ denote the centre and half-extents of the resulting texture-space box. Their respective components are $p'_i$, $c'_i$ and $s'_i$.
+
+To compare the two Generated mappings at corresponding points, consider $\mathbf T$ and the composition $\mathbf T'\circ\varphi$, both with domain $S$ and codomain $\mathbb R^3$. Their equality means
+
+$$
+\mathbf T'\circ\varphi=\mathbf T
+\quad\Longleftrightarrow\quad
+\mathbf T'(\varphi(P))=\mathbf T(P)
+\quad\text{for all }P\in S.
+$$
+
+If an operation leaves every point of the surface unchanged, then $S'=S$ and $\varphi=\operatorname{id}_S$, where $\operatorname{id}_S:S\to S$ denotes the identity mapping, $\operatorname{id}_S(P)=P$.
 
 This chapter considers ordinary meshes with no modifiers, instancing, parenting or animation. All texture-space half-extents are positive and well away from numerical safeguards.
 
@@ -58,7 +75,7 @@ Open Object Data Properties → Texture Space. The **Auto Texture Space** checkb
 
 Disable this checkbox. The **Location** fields specify the centre, and the **Size** fields specify the half-extents. These settings are expressed in the mesh's local coordinates. Enable Texture Space in the object's Viewport Display settings if you want to inspect the box around the mesh.
 
-For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged. Therefore $S'=S$ and $P'=P$; we write $\mathbf T'(P)$ for the Generated mapping with the new texture-space parameters.
+For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged. Therefore $S'=S$ and $\varphi=\operatorname{id}_S$. In this case $P'=P$, so the comparison is directly between $\mathbf T'(P)$ and $\mathbf T(P)$.
 
 ### 3.1 Moving the texture-space box
 
@@ -199,10 +216,16 @@ $$
 
 The Generated formula depends on the local position, not on the world position.
 
-When the object is transformed in Object Mode, let $S'$ denote the resulting surface and $P'$ the point corresponding to $P$ after the transformation. Let $\mathbf T'$ denote the Generated mapping on $S'$. The ordinary unapplied transformation leaves the local coordinates of corresponding points and the local texture-space parameters unchanged. Therefore
+For an Object Mode transformation $\varphi:S\to S'$, the corresponding points $P$ and $P'=\varphi(P)$ have the same local coordinates, $\mathbf p'=\mathbf p$. The local texture-space parameters also remain unchanged, $\mathbf c'=\mathbf c$ and $\mathbf s'=\mathbf s$. Substituting these into the Generated formula yields
 
 $$
-\mathbf T'(P')=\mathbf T(P).
+\mathbf T'(\varphi(P))=\mathbf T(P)
+$$
+
+for every $P\in S$. Hence
+
+$$
+\mathbf T'\circ\varphi=\mathbf T.
 $$
 
 ### 4.1 Scaling
@@ -241,7 +264,7 @@ The texture-space centre is $\mathbf c=(0,0,0)^T$ and its half-extents are $\mat
 
 Press S, X, 2, Enter in Edit Mode. Remain in Edit Mode for the observation.
 
-For each point $P$ of the original plane, its corresponding point $P'$ has local coordinates
+For the scaling transformation $\varphi:S\to S'$, each corresponding point $P'=\varphi(P)$ has local coordinates
 
 $$
 \mathbf p'=(2p_1,p_2,p_3)^T.
@@ -266,7 +289,7 @@ T'_1(P')=\frac{2p_1}{2\cdot2}+\frac12
 =\frac{p_1}{2}+\frac12=T_1(P).
 $$
 
-The second and third components are unchanged as well.
+The second and third components are unchanged as well. Hence $\mathbf T'\circ\varphi=\mathbf T$.
 
 **Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local X interval of the mesh and of the texture-space box both double. The difference concerns the local vertex coordinates and object transformation, not merely the rendered appearance.
 
@@ -284,7 +307,7 @@ The observed colour field is consistent with the predicted effective box, but th
 
 ### 5.2 Translating the mesh along Z
 
-Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled, without the scaling or any other changes from Experiment 5.1. In Edit Mode, select all vertices (A), press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
+Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled, without the scaling or any other changes from Experiment 5.1. In Edit Mode, select all vertices (A), press G, Z, 1, Enter and remain in Edit Mode. For the translation $\varphi:S\to S'$, each corresponding point $P'=\varphi(P)$ has local coordinates
 
 $$
 \mathbf p'=(p_1,p_2,p_3+1)^T.
@@ -306,13 +329,15 @@ $$
 T'_3(P')=\frac{1-1}{2}+\frac12=\frac12.
 $$
 
+The first and second components remain unchanged as well, so $\mathbf T'\circ\varphi=\mathbf T$.
+
 **Observation:** the predicted result was confirmed visually: the blue component stays unchanged. This contrasts with the Object output socket, studied separately.
 
 ### 5.3 Repeating the Edit Mode scaling with a fixed box
 
 Start with another fresh default plane with **Generated Material** assigned. Disable Auto Texture Space and set Location to zero and Size to $(1,1,1)^T$. Scale the mesh in Edit Mode along X by a factor of 2.
 
-As in Experiment 5.1, the corresponding point has $p'_1=2p_1$ and the resulting geometric bounding box is
+As in Experiment 5.1, the scaling transformation $\varphi:S\to S'$ gives $p'_1=2p_1$ for $P'=\varphi(P)$ and the resulting geometric bounding box is
 
 $$
 B'=[-2,2]\times[-1,1]\times\{0\}.
@@ -336,7 +361,7 @@ $$
 T'_1(P')-T_1(P)=\frac{p_1}{2}.
 $$
 
-The second and third components remain unchanged. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
+The second and third components remain unchanged, but $\mathbf T'\circ\varphi\ne\mathbf T$. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
 
 **Observation:** the following captures were taken in Edit Mode with Generated Material assigned and Auto Texture Space disabled.
 
@@ -360,19 +385,21 @@ For the last two captures, the mesh's local X interval is $[-2,2]$. With Auto Te
 
 Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
 
-Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. The world-space surface is unchanged, so $S'=S$ and $P'=P$ in world space, even though their local coordinate representations change. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
+Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. Applying the scale does not move any point of the already scaled surface: $S'=S$ and $\varphi=\operatorname{id}_S$. The local coordinate representation of each point nevertheless changes. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
 
 $$
 T'_1(P')=\frac{2p_1}{4}+\frac12=T_1(P).
 $$
 
-**Prediction:** the colour field remains unchanged. Inspect the object scale and the texture-space Size before and after applying the scale. This result is limited to this automatic-texture-space example; applying transformations with manual texture-space settings is not addressed here.
+The second and third components remain unchanged as well, so $\mathbf T'\circ\varphi=\mathbf T$ (here $\varphi$ is the identity). 
+
+**Prediction:** the colour distribution remains unchanged. Inspect the object scale and the texture-space Size before and after applying the scale. This result is limited to this automatic-texture-space example; applying transformations with manual texture-space settings is not addressed here.
 
 ## 7. Summary of predicted results
 
 Each row refers to a separate experiment starting with the baseline plane, except Apply Scale, which follows Object Mode scaling.
 
-| Operation | Local position changes? | Local texture-space box changes? | Generated field at corresponding points changes? |
+| Operation | Local position changes? | Local texture-space box changes? | Generated values at corresponding points change? |
 |---|---|---|---|
 | Move or resize texture space manually | No | Yes | Yes |
 | Unapplied Object Mode scale, translation or rotation | No | No | No |
@@ -385,7 +412,7 @@ The table is a set of predictions for the specified experiments, not a universal
 
 ## 8. Experimental record
 
-For each experiment, record the Blender version, the object transformation values, texture-space Location and Size, the node setup, a viewport capture, and whether the predicted coordinate field is observed. Use threshold tests where colours alone do not distinguish numerical values.
+For each experiment, record the Blender version, the object transformation values, texture-space Location and Size, the node setup, a viewport capture, and whether the predicted Generated values are corroborated by the observation. Use threshold tests where colours alone do not distinguish numerical values.
 
 ## References
 
