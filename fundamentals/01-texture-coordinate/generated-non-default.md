@@ -6,7 +6,7 @@ This chapter extends [Generated](generated.md). We study one change at a time: t
 
 ## 1. Three quantities
 
-Let $P$ be a point on the undeformed mesh surface $S$. Use numerical indices 1, 2 and 3 corresponding to the local X, Y and Z axes:
+Let $P$ be a point on the undeformed mesh surface $S$. Let $\mathbf p$ denote its local position, $\mathbf c$ the centre of the texture-space box, and $\mathbf s$ the vector of its positive half-extents. For each index $i\in\{1,2,3\}$, corresponding to the local X, Y and Z axes respectively, let $p_i$, $c_i$ and $s_i$ denote the $i$-th components of $\mathbf p$, $\mathbf c$ and $\mathbf s$. Thus
 
 $$
 \mathbf p=(p_1,p_2,p_3)^T,\qquad
@@ -14,7 +14,7 @@ $$
 \mathbf s=(s_1,s_2,s_3)^T.
 $$
 
-Here $\mathbf p$ is the local position of $P$, $\mathbf c$ is the centre of the texture-space box, and $\mathbf s$ contains its positive half-extents.
+The component $c_i$ is the coordinate of the texture-space centre along axis $i$, and $s_i$ is half the length of the texture-space box along that axis.
 
 The geometric bounding box $B$ and texture-space box $B_T$ were defined in the preceding chapter. Let $\mathbf T:S\to\mathbb R^3$ denote the mapping supplied by the Generated output socket of the Texture Coordinate node and let $T_i(P)$ be its $i$-th component. The component formula is
 
@@ -24,7 +24,7 @@ $$
 
 We distinguish the normalization formula from the rule for choosing the centre and half-extents. The default rule derives them from the mesh's local geometric bounding box. Manual texture-space settings allow them to be chosen independently.
 
-Throughout the experiments, unprimed symbols refer to the state before the specified change. Primed symbols refer to the state after that change. Let $S'$ be the resulting mesh surface and $P'\in S'$ the point corresponding to $P\in S$. Let $\mathbf T':S'\to\mathbb R^3$ denote the Generated mapping after the change, with components $T'_i$. The vectors $\mathbf p'$, $\mathbf c'$ and $\mathbf s'$ denote the resulting local position, texture-space centre and half-extents, respectively.
+Throughout the experiments, unprimed symbols refer to the state before the specified change. Primed symbols refer to the state after that change. Let $S'$ be the resulting mesh surface and $P'\in S'$ the point corresponding to $P\in S$. Let $\mathbf T':S'\to\mathbb R^3$ denote the Generated mapping after the change, with components $T'_i$. The vectors $\mathbf p'$, $\mathbf c'$ and $\mathbf s'$ denote the resulting local position, texture-space centre and half-extents, respectively; $p'_i$, $c'_i$ and $s'_i$ are their respective $i$-th components.
 
 This chapter considers ordinary meshes with no modifiers, instancing, parenting or animation. All texture-space half-extents are positive and well away from numerical safeguards.
 
@@ -221,24 +221,72 @@ On separate fresh copies, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode.
 
 ## 5. Changes to the mesh in Edit Mode
 
-Use a fresh default plane with automatic texture space enabled. In Edit Mode, select all vertices (A). Use the median-point pivot and global axes; the plane's object transformation is the identity.
+Start each experiment with a fresh default plane, with automatic texture space enabled unless specified otherwise. In Edit Mode, select all vertices (A). Use the median-point pivot and global axes; the plane's object transformation is the identity.
+
+The initial plane consists of points with local coordinates $p_1,p_2\in[-1,1]$ and $p_3=0$. Its geometric bounding box $B$ and texture-space box $B_T$ are
+
+$$
+B=[-1,1]\times[-1,1]\times\{0\},
+$$
+
+$$
+B_T=[-1,1]^3.
+$$
+
+The texture-space centre is $\mathbf c=(0,0,0)^T$ and its half-extents are $\mathbf s=(1,1,1)^T$. As in Section 1, $p_i$, $c_i$ and $s_i$ are the respective components of these three vectors. Denote the two boxes after the operation by $B'$ and $B'_T$.
 
 ### 5.1 Scaling the mesh along X
 
 Press S, X, 2, Enter in Edit Mode, and return to Object Mode.
 
-Unlike the Object Mode operation, the local geometry now changes. A corresponding point has $p'_1=2p_1$. With automatic texture space, $c'_1=0$ and $s'_1=2$.
+For each point $P$ of the original plane, its corresponding point $P'$ has local coordinates
+
+$$
+\mathbf p'=(2p_1,p_2,p_3)^T.
+$$
+
+The object's coordinate system and Object Mode scale are unchanged. The resulting geometric bounding box is
+
+$$
+B'=[-2,2]\times[-1,1]\times\{0\}.
+$$
+
+With automatic texture space enabled, the resulting texture-space box is
+
+$$
+B'_T=[-2,2]\times[-1,1]\times[-1,1].
+$$
+
+Its centre is $\mathbf c'=(0,0,0)^T$ and its half-extents are $\mathbf s'=(2,1,1)^T$. In particular, $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$. Substituting these into the Generated formula gives
 
 $$
 T'_1(P')=\frac{2p_1}{2\cdot2}+\frac12
 =\frac{p_1}{2}+\frac12=T_1(P).
 $$
 
-**Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local geometry and the automatically calculated box both scale. Inspect the object scale and the texture-space Size to distinguish the two procedures.
+The second and third components are unchanged as well.
+
+**Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local X interval of the mesh and of the texture-space box both double. Inspect the object scale and the texture-space Size to distinguish the two procedures.
 
 ### 5.2 Translating the mesh along Z
 
-Press G, Z, 1, Enter in Edit Mode, then return to Object Mode. The mesh now lies in the local plane $p'_3=1$. The automatic texture-space centre follows the geometric bounding box, so $c'_3=1$, and the zero-thickness rule gives $s'_3=1$.
+Press G, Z, 1, Enter in Edit Mode, then return to Object Mode. For every corresponding point $P'$, its local coordinates are
+
+$$
+\mathbf p'=(p_1,p_2,p_3+1)^T.
+$$
+
+Since $p_3=0$ on the initial plane, $p'_3=1$ everywhere on the resulting plane. The geometric bounding box and the automatically calculated texture-space box become
+
+$$
+B'=[-1,1]\times[-1,1]\times\{1\},
+$$
+
+$$
+B'_T=[-1,1]\times[-1,1]\times[0,2].
+$$
+
+The resulting texture-space centre is $\mathbf c'=(0,0,1)^T$ and its half-extents are $\mathbf s'=(1,1,1)^T$. The Z half-extent remains 1 by the zero-thickness rule introduced in the preceding chapter. Thus $p'_3=1$, $c'_3=1$ and $s'_3=1$:
 
 $$
 T'_3(P')=\frac{1-1}{2}+\frac12=\frac12.
@@ -250,13 +298,25 @@ $$
 
 Start with another fresh default plane. Disable Auto Texture Space and set Location to zero and Size to $(1,1,1)^T$. Scale the mesh in Edit Mode along X by a factor of 2.
 
-Now $p'_1=2p_1$, but $s'_1=1$ remains fixed:
+As in Experiment 5.1, the corresponding point has $p'_1=2p_1$ and the resulting geometric bounding box is
 
 $$
-T'_1(P')=p_1+\frac12.
+B'=[-2,2]\times[-1,1]\times\{0\}.
 $$
 
-**Prediction:** the coordinate field changes with respect to the corresponding mesh points. The mesh grows while the texture-space box remains stationary. The left and right edges are predicted to have values -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
+However, the manually specified texture-space box remains
+
+$$
+B'_T=B_T=[-1,1]^3.
+$$
+
+Its centre and half-extents remain $\mathbf c'=(0,0,0)^T$ and $\mathbf s'=(1,1,1)^T$. Thus $c'_1=0$ and $s'_1=1$:
+
+$$
+T'_1(P')=\frac{2p_1}{2}+\frac12=p_1+\frac12.
+$$
+
+**Prediction:** the coordinate field changes with respect to the corresponding mesh points. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
 
 ## 6. Applying object scale
 
