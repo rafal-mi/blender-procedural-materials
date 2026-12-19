@@ -41,7 +41,7 @@ $$
 \quad\text{for all }P\in S.
 $$
 
-If an operation leaves every point of the surface unchanged, then $S'=S$ and $\varphi=\operatorname{id}_S$, where $\operatorname{id}_S:S\to S$ denotes the identity mapping, $\operatorname{id}_S(P)=P$.
+If an operation leaves every point of the surface unchanged, then $S'=S$ and $\varphi=I_S$, where $I_S:S\to S$ denotes the identity mapping, $I_S(P)=P$.
 
 This chapter considers ordinary meshes with no modifiers, instancing, parenting or animation. All texture-space half-extents are positive and well away from numerical safeguards.
 
@@ -75,7 +75,7 @@ Open Object Data Properties → Texture Space. The **Auto Texture Space** checkb
 
 Disable this checkbox. The **Location** fields specify the centre, and the **Size** fields specify the half-extents. These settings are expressed in the mesh's local coordinates. Enable Texture Space in the object's Viewport Display settings if you want to inspect the box around the mesh.
 
-For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged. Therefore $S'=S$ and $\varphi=\operatorname{id}_S$. In this case $P'=P$, so the comparison is directly between $\mathbf T'(P)$ and $\mathbf T(P)$.
+For each of the following experiments, change only the indicated texture-space parameters. Leave the mesh and the object transformation unchanged. Therefore $S'=S$ and $\varphi=I_S$. In this case $P'=P$, so the comparison is directly between $\mathbf T'(P)$ and $\mathbf T(P)$.
 
 ### 3.1 Moving the texture-space box
 
@@ -385,7 +385,7 @@ For the last two captures, the mesh's local X interval is $[-2,2]$. With Auto Te
 
 Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
 
-Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. Applying the scale does not move any point of the already scaled surface: $S'=S$ and $\varphi=\operatorname{id}_S$. The local coordinate representation of each point nevertheless changes. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
+Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. Applying the scale does not move any point of the already scaled surface: $S'=S$ and $\varphi=I_S$. The local coordinate representation of each point nevertheless changes. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
 
 $$
 T'_1(P')=\frac{2p_1}{4}+\frac12=T_1(P).
