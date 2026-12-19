@@ -330,7 +330,13 @@ $$
 T'_1(P')=\frac{2p_1}{2}+\frac12=p_1+\frac12.
 $$
 
-**Prediction:** the coordinate field changes with respect to the corresponding mesh points. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
+**Prediction:** the first Generated component changes at corresponding points $P$ and $P'$ whenever $p_1\ne 0$, since
+
+$$
+T'_1(P')-T_1(P)=\frac{p_1}{2}.
+$$
+
+The second and third components remain unchanged. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
 
 **Observation:** the following captures were taken in Edit Mode with Generated Material assigned and Auto Texture Space disabled.
 
