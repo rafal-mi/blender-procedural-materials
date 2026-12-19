@@ -282,7 +282,7 @@ The observed colour field is consistent with the predicted effective box, but th
 
 ### 5.2 Translating the mesh along Z
 
-Press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
+Start with a fresh default plane with Auto Texture Space enabled, without the scaling or any other changes from Experiment 5.1. In Edit Mode, select all vertices (A), press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
 
 $$
 \mathbf p'=(p_1,p_2,p_3+1)^T.
