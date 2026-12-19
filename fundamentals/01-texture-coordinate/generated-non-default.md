@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1–5.2 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -304,7 +304,7 @@ $$
 T'_3(P')=\frac{1-1}{2}+\frac12=\frac12.
 $$
 
-**Prediction:** the blue component stays unchanged. This contrasts with the Object output socket, studied separately, which reports the mesh's local position when no reference object is selected.
+**Observation:** the predicted result was confirmed visually: the blue component stays unchanged. This contrasts with the Object output socket, studied separately.
 
 ### 5.3 Repeating the Edit Mode scaling with a fixed box
 
