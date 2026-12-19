@@ -332,6 +332,24 @@ $$
 
 **Prediction:** the coordinate field changes with respect to the corresponding mesh points. The mesh's local X interval doubles while the texture-space box remains fixed. At $p_1=-1$ and $p_1=1$, the predicted values are -0.5 and 1.5; the threshold test in Section 3.3 can help verify this.
 
+**Observation:** the following captures were taken in Edit Mode with Generated Material assigned and Auto Texture Space disabled.
+
+![Plane before Edit Mode scaling, Size X 1](images/generated-5-3-edit-before.webp)
+
+*Before scaling, Size X = 1.*
+
+![Scaled plane in Edit Mode, Size X 1](images/generated-5-3-edit-after-size-one.webp)
+
+*After scaling along X by 2, Size X = 1.*
+
+![Scaled plane in Edit Mode, Size X 2](images/generated-5-3-edit-after-size-two.webp)
+
+*Without changing the mesh again, manually set Size X to 2.*
+
+For the last two captures, the mesh's local X interval is $[-2,2]$. If the displayed Size X is used as the effective half-extent $s'_1$, the predicted first-component ranges are $[-0.5,1.5]$ for Size X = 1 and $[0,1]$ for Size X = 2. However, the colour distributions in the last two captures appear very similar. This observation does not establish that the manually specified box is used as predicted while Edit Mode is active.
+
+**Follow-up test (pending):** with Size X = 1, use the Greater Than 1 and Less Than 0 tests from Section 3.3, first in Edit Mode, then in Object Mode without changing the mesh or texture-space settings. Repeat with Size X = 2. The mathematical model predicts two complementary outer quarter strips for Size X = 1 and an entirely black plane for both tests with Size X = 2. The exact behaviour and its possible dependence on the editing mode remain to be verified.
+
 ## 6. Applying object scale
 
 Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
