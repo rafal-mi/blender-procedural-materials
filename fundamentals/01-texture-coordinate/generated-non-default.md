@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1–3.3 and 4.1–4.2 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
+**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
 
 ## 1. Three quantities
 
@@ -237,7 +237,7 @@ The texture-space centre is $\mathbf c=(0,0,0)^T$ and its half-extents are $\mat
 
 ### 5.1 Scaling the mesh along X
 
-Press S, X, 2, Enter in Edit Mode, and return to Object Mode.
+Press S, X, 2, Enter in Edit Mode. Remain in Edit Mode for the observation.
 
 For each point $P$ of the original plane, its corresponding point $P'$ has local coordinates
 
@@ -251,7 +251,7 @@ $$
 B'=[-2,2]\times[-1,1]\times\{0\}.
 $$
 
-With automatic texture space enabled, the resulting texture-space box is
+With automatic texture space enabled, we predict that the effective texture-space box used for Generated coordinates is
 
 $$
 B'_T=[-2,2]\times[-1,1]\times[-1,1].
@@ -266,11 +266,23 @@ $$
 
 The second and third components are unchanged as well.
 
-**Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local X interval of the mesh and of the texture-space box both double. Inspect the object scale and the texture-space Size to distinguish the two procedures.
+**Prediction:** the same visible result as Experiment 4.1, but for a different mathematical reason. The local X interval of the mesh and of the texture-space box both double. The difference concerns the local vertex coordinates and object transformation, not merely the rendered appearance.
+
+**Observation:** both captures were taken in Edit Mode (the selected vertices are visible), with Auto Texture Space enabled and the Generated output socket of Texture Coordinate connected to the Surface input socket of Material Output.
+
+![Default plane in Edit Mode before scaling](images/generated-5-1-edit-before.webp)
+
+*Before scaling. The disabled Texture Space fields show Location (0,0,0) and Size (1,1,1).* 
+
+![Plane in Edit Mode after scaling along X](images/generated-5-1-edit-after.webp)
+
+*After scaling. The plane is wider and its colour distribution stretches with it. The disabled Texture Space fields still show Location (0,0,0) and Size (1,1,1).*
+
+The observed colour field is consistent with the predicted effective box, but the displayed Size X did not change from 1 to 2 in Edit Mode. Thus these disabled fields cannot be taken as direct measurements of the effective texture-space parameters during this experiment. The reason for the discrepancy between the displayed fields and the predicted effective parameters has not yet been established. The exact numerical values of the Generated coordinates have not been independently measured.
 
 ### 5.2 Translating the mesh along Z
 
-Press G, Z, 1, Enter in Edit Mode, then return to Object Mode. For every corresponding point $P'$, its local coordinates are
+Press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
 
 $$
 \mathbf p'=(p_1,p_2,p_3+1)^T.
