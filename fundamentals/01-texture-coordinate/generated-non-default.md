@@ -30,13 +30,15 @@ This chapter considers ordinary meshes with no modifiers, instancing, parenting 
 
 ## 2. Common experimental setup
 
-Create a fresh default plane at the world origin, in the XY plane, with Object Mode location and rotation zero and scale one. Use the same material for all experiments, and duplicate the original plane or undo changes between tests. Avoid overlapping planes in the viewport.
+Create a fresh default plane at the world origin, in the XY plane, with Object Mode location and rotation zero and scale one. Duplicate the original plane or undo changes between tests. Avoid overlapping planes in the viewport.
 
-1. In the Shader Editor, create a material, delete the Principled BSDF node, add a Texture Coordinate node and retain the Material Output node.
+1. In the Shader Editor, create a material named **Generated Material** and assign it to the plane. Delete the Principled BSDF node, add a Texture Coordinate node and retain the Material Output node.
 2. Connect the Generated output socket of the Texture Coordinate node to the Surface input socket of the Material Output node.
 3. Select Material Preview and Top view (Numpad 7).
 
 ![Generated output connected to Surface input](images/generated-nodes.svg)
+
+This two-node setup defines **Generated Material**. Assign this material to each fresh plane. When an experiment temporarily changes the node connections for a component or threshold test, restore the direct Generated-to-Surface connection before starting the next experiment unless instructed otherwise.
 
 When an experiment calls for isolating a single component, connect the Generated output socket of Texture Coordinate to the Vector input socket of a Separate XYZ node, then connect the specified X, Y or Z output socket of Separate XYZ to the Surface input socket of Material Output.
 
@@ -187,7 +189,7 @@ Repeat with the Math node set to Less Than and its Threshold input set to 0. The
 
 ## 4. Object Mode transformations
 
-Return to the fresh default plane, with automatic texture space enabled.
+Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled.
 
 Let $W$ denote the world coordinate system and $O$ the local object coordinate system. For a point $P$ on the mesh, let $\mathbf p$ denote its coordinates in $O$ and let ${}^W\mathbf p$ denote its coordinates in $W$. Let $A$ be the linear part of the object transformation (rotation and scale for the examples below), and $\mathbf b$ its world-space translation. The object transformation relates the two coordinate vectors:
 
@@ -213,7 +215,7 @@ In Object Mode, press S, X, 2, Enter. The transformation doubles world-space X c
 
 ### 4.2 Translation and rotation
 
-On separate fresh copies, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode.
+On separate fresh default planes, each with **Generated Material** assigned and Auto Texture Space enabled, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode, respectively.
 
 **Prediction:** the whole colour field moves or rotates along with the mesh. The numerical Generated coordinates at corresponding mesh points do not change.
 
@@ -221,7 +223,7 @@ On separate fresh copies, try G, Z, 1, Enter and R, Z, 90, Enter in Object Mode.
 
 ## 5. Changes to the mesh in Edit Mode
 
-Start each experiment with a fresh default plane, with automatic texture space enabled unless specified otherwise. In Edit Mode, select all vertices (A). Use the median-point pivot and global axes; the plane's object transformation is the identity.
+Start each experiment with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled, unless specified otherwise. In Edit Mode, select all vertices (A). Use the median-point pivot and global axes; the plane's object transformation is the identity.
 
 The initial plane consists of points with local coordinates $p_1,p_2\in[-1,1]$ and $p_3=0$. Its geometric bounding box $B$ and texture-space box $B_T$ are
 
@@ -282,7 +284,7 @@ The observed colour field is consistent with the predicted effective box, but th
 
 ### 5.2 Translating the mesh along Z
 
-Start with a fresh default plane with Auto Texture Space enabled, without the scaling or any other changes from Experiment 5.1. In Edit Mode, select all vertices (A), press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
+Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled, without the scaling or any other changes from Experiment 5.1. In Edit Mode, select all vertices (A), press G, Z, 1, Enter and remain in Edit Mode. For every corresponding point $P'$, its local coordinates are
 
 $$
 \mathbf p'=(p_1,p_2,p_3+1)^T.
@@ -308,7 +310,7 @@ $$
 
 ### 5.3 Repeating the Edit Mode scaling with a fixed box
 
-Start with another fresh default plane. Disable Auto Texture Space and set Location to zero and Size to $(1,1,1)^T$. Scale the mesh in Edit Mode along X by a factor of 2.
+Start with another fresh default plane with **Generated Material** assigned. Disable Auto Texture Space and set Location to zero and Size to $(1,1,1)^T$. Scale the mesh in Edit Mode along X by a factor of 2.
 
 As in Experiment 5.1, the corresponding point has $p'_1=2p_1$ and the resulting geometric bounding box is
 
@@ -332,7 +334,7 @@ $$
 
 ## 6. Applying object scale
 
-Start with a fresh default plane with automatic texture space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
+Start with a fresh default plane with **Generated Material** assigned and Auto Texture Space enabled. Scale it in Object Mode along X by 2 as in Section 4.1. In Object Mode, use Object → Apply → Scale (Ctrl+A → Scale).
 
 Applying scale transfers the scaling into the mesh coordinates while resetting the object scale to one. The world-space surface is unchanged, so $S'=S$ and $P'=P$ in world space, even though their local coordinate representations change. For our simple plane, the predicted result is $p'_1=2p_1$, $c'_1=0$ and $s'_1=2$.
 
