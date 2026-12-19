@@ -2,7 +2,7 @@
 
 This chapter extends [Generated](generated.md). We study one change at a time: the texture-space box, the object transformation and the mesh geometry.
 
-**Status:** Experiments 3.1–3.3, 4.1–4.2 and 5.1–5.3 have been performed in Blender. The threshold tests in Experiment 3.3 demonstrate Generated values outside [0,1]. Exact numerical endpoints have not been measured directly; the remaining experiments await verification.
+**Status:** All experiments in Sections 3–6 have been performed in Blender, and the observed results agree with the predictions. Threshold tests demonstrate out-of-range Generated values (Section 3.3) and corroborate the effect of manual texture-space resizing in Edit Mode (Section 5.3). Exact numerical endpoints have not been independently measured, and the discrepancy in the disabled Texture Space fields in Experiment 5.1 remains unexplained.
 
 ## 1. Three quantities
 
@@ -435,7 +435,9 @@ $$
 
 The second and third components remain unchanged as well, so $\mathbf T'\circ\varphi=\mathbf T$ (here $\varphi$ is the identity). 
 
-**Prediction:** the colour distribution remains unchanged. Inspect the object scale and the texture-space Size before and after applying the scale. This result is limited to this automatic-texture-space example; applying transformations with manual texture-space settings is not addressed here.
+**Prediction:** the colour distribution remains unchanged. Inspect the object scale and the texture-space Size before and after applying the scale.
+
+**Observation:** the visual result agreed with the prediction. This result is limited to this automatic-texture-space example; applying transformations with manual texture-space settings is not addressed here.
 
 ## 7. Summary of predicted results
 
@@ -450,11 +452,11 @@ Each row refers to a separate experiment starting with the baseline plane, excep
 | Edit Mode X scale, fixed manual box | Yes | No | Yes |
 | Apply positive X scale, automatic box | Yes | Yes | No |
 
-The table is a set of predictions for the specified experiments, not a universal rule for arbitrary mesh edits. In particular, changing the shape or orientation of a mesh in its local frame can change its bounding box in a more complicated way.
+The table summarizes the predictions for the specified experiments, all of which are corroborated by the observations described above. It is not a universal rule for arbitrary mesh edits. In particular, changing the shape or orientation of a mesh in its local frame can change its bounding box in a more complicated way.
 
 ## 8. Experimental record
 
-For each experiment, record the Blender version, the object transformation values, texture-space Location and Size, the node setup, a viewport capture, and whether the predicted Generated values are corroborated by the observation. Use threshold tests where colours alone do not distinguish numerical values.
+For each experiment, record the Blender version, the object transformation values, texture-space Location and Size, the node setup, a viewport capture where useful, and whether the predicted Generated values are corroborated by the observation. Use threshold tests where colours alone do not distinguish numerical values.
 
 ## References
 
