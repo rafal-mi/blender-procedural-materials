@@ -132,7 +132,9 @@ Restore both mesh geometry and object transform before the following experiments
 
 ## Experiment 3: independent reference frame
 
-Use the restored default XY plane from Experiment 2. In Object Mode add an Empty (Plain Axes) at the world origin, with identity rotation and unit scale. Select the plane and assign the Empty in the **Object** field of the **Texture Coordinate** node. Move the Empty using G Z -1.
+Start with another fresh default XY plane with identity transform and assign **Generated Material**, with the **Object** output socket of the **Texture Coordinate** node connected to the **Surface** input socket of the **Material Output** node. Leave the Object field empty initially.
+
+In Object Mode add an Empty (Plain Axes) at the world origin, with identity rotation and unit scale. Select the plane and assign the Empty in the **Object** field of the **Texture Coordinate** node. Move the Empty using G Z -1.
 
 Let $P$ be a point of the stationary plane with world coordinates $(x,y,0)^T$, and let $I$ be the $3\times 3$ identity matrix.
 
@@ -151,7 +153,7 @@ Observation: the stationary plane acquired a blue component. Moving the referenc
 
 ## Experiment 4: reference scaling
 
-Start with another fresh default XY plane with identity transform and assign **Generated Material** as configured in Experiment 3: its Texture Coordinate node has the Empty selected in the Object field, and its Object output socket is connected to the Surface input socket of the Material Output node.
+Continue with the plane, material and Empty from Experiment 3.
 
 Select the Empty in Object Mode. Clear its location (Alt+G), returning it to the world origin. The blue component disappears. Then uniformly scale the Empty by 2 from unit scale (S 2).
 
