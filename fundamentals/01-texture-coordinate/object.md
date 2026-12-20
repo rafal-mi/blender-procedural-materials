@@ -108,7 +108,12 @@ Observation: the plane appeared darker, its quadrant boundaries remained station
 Select the Empty in Object Mode, clear its scale (Alt+S) and rotate about global Z by 90 degrees (R Z 90), starting from zero rotation.
 
 $$
-A=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},
+A=
+\begin{pmatrix}
+0 & -1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 1
+\end{pmatrix},
 \quad A^{-1}=A^T,
 \qquad \mathbf T(P)=(y,-x,0)^T.
 $$
