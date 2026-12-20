@@ -1,19 +1,25 @@
 # Object
 
+The **Object** field of the **Texture Coordinate** node selects a reference object for the **Object** output socket only. It has no effect on the **Generated** output socket.
+
 ## Mathematical definition
 
 Let $W$ denote world coordinates and $R$ the reference object coordinate system. When the Object field is empty, $R$ is the shaded object's local frame; otherwise it is the selected reference object's frame.
 
-Use column vectors and the convention {}^W M_R$ for the matrix mapping coordinates from $R$ to $W$:
+Use column vectors and the convention ${}^W M_R$ for the matrix mapping coordinates from $R$ to $W$:
 
 $$
-{}^W M_R=\begin{pmatrix}A&\mathbf b\\\mathbf 0^T&1\end{pmatrix}.
+{}^W M_R=
+\begin{pmatrix}
+A & \mathbf{b} \\
+\mathbf{0}^T & 1
+\end{pmatrix}.
 $$
 
-Here $A$ is the invertible linear part (rotation, scale and potentially shear), and $\mathbf b$ is translation.
+Here $A$ is the invertible linear part (rotation, scale and potentially shear), $\mathbf{b}$ is the translation vector, and $\mathbf{0}$ is the three-component zero vector.
 
 $$
-{}^W\mathbf p=A\,{}^R\mathbf p+\mathbf b.
+{}^W\mathbf p=A {}^R\mathbf p+\mathbf b.
 $$
 
 Subtract translation and apply the inverse linear map:
