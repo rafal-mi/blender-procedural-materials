@@ -92,13 +92,41 @@ Observation: all four regions appeared as predicted, with no visible blue.
 
 ## Experiment 2: Object Mode versus Edit Mode
 
-In Object Mode translate along global Z by $a$. The world position becomes $(x,y,a)^T$ and the reference translation is $(0,0,a)^T$. The inverse map cancels the translation: $\mathbf T(P')=(x,y,0)^T$.
+Use the plane and material from Experiment 1, with the Object field still empty. Let $S$ be its surface before translation and $P$ a point on $S$ with local coordinates $(x,y,0)^T$. For each of the two translations below, let $S'$ be the resulting surface, $P'$ the translated point corresponding to $P$, and $\mathbf{T}':S'\longrightarrow\mathbb{R}^3$ the Object mapping on $S'$.
 
-Observation: moving the plane in Object Mode left the colour field unchanged.
+### Object Mode
 
-In Edit Mode select all vertices and move them by one unit along local Z (for the unrotated plane, G Z 1). The reference frame does not move. The output becomes $(x,y,1)^T$.
+In Object Mode translate the plane along global Z by $a$ units. The world coordinates of $P'$ become $(x,y,a)^T$. The reference coordinate system moves with the plane, so $A$ is the identity matrix and $\mathbf{b}=(0,0,a)^T$.
+
+Prediction:
+
+$$
+\mathbf{T}'(P')=(x,y,a)^T-(0,0,a)^T=(x,y,0)^T.
+$$
+
+Observation: moving the plane in Object Mode left the colours at corresponding points unchanged.
+
+### Edit Mode
+
+Undo the Object Mode translation so that the plane again has its original object transform and geometry. Enter Edit Mode and select all vertices.
+
+![Default plane in Edit Mode before translation, with the Object output connected to Surface](images/object-experiment-02-edit-before.webp)
+
+*Before translation in Edit Mode. The selection overlay adds an orange tint to the displayed colours.*
+
+Move all vertices by one unit along local Z (for the unrotated plane, G Z 1). The world coordinates of $P'$ become $(x,y,1)^T$. The reference coordinate system does not move: $A$ is the identity matrix and $\mathbf{b}=\mathbf{0}$.
+
+Prediction:
+
+$$
+\mathbf{T}'(P')=(x,y,1)^T.
+$$
 
 Observation: a blue component appeared throughout the plane.
+
+![Plane translated along Z by one unit in Edit Mode, displaying the blue component](images/object-experiment-02-edit-after.webp)
+
+*After translation in Edit Mode. The plane has moved relative to its unchanged local coordinate system, and the blue component is visible throughout the plane.*
 
 Restore both mesh geometry and object transform before the following experiments.
 
