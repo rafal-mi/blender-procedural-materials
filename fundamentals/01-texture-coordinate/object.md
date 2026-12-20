@@ -63,11 +63,32 @@ There is no bounding-box normalization.
 
 ## Experiment 1: default plane
 
-Create a default XY plane with identity transform. Connect Object directly to Surface, leaving the reference field empty.
+Create a fresh default XY plane with identity transform. Assign a material containing a **Texture Coordinate** node and a **Material Output** node. Connect the **Object** output socket of the **Texture Coordinate** node to the **Surface** input socket of the **Material Output** node. Leave the Object field of the Texture Coordinate node empty.
 
-Prediction: $\mathbf T(P)=(x,y,0)^T$. Viewed from above, upper left is green, upper right red/green, lower left black and lower right red. Negative channel values are not distinguishable numerically in this display.
+For a point $P$ on the plane, denote its local coordinates by $(x,y,0)^T$.
+
+Prediction:
+
+$
+\mathbf{T}(P)=(x,y,0)^T.
+$
+
+Viewed from above with positive X to the right and positive Y upwards, the four regions are:
+
+| Region | Coordinates | Visible colour |
+|---|---|---|
+| Upper left | $x<0$, $y>0$ | Green |
+| Upper right | $x>0$, $y>0$ | Red and green |
+| Lower left | $x<0$, $y<0$ | Black |
+| Lower right | $x>0$, $y<0$ | Red |
+
+Negative channel values are not distinguishable numerically in this display.
 
 Observation: all four regions appeared as predicted, with no visible blue.
+
+![Material Preview of the default XY plane and the Object output connected to Material Output](images/object-experiment-01-default-plane.webp)
+
+*Experiment 1. The Object output socket is connected directly to Surface and the Object field is empty. The plane exhibits the four predicted regions. The material retains its earlier name, Generated Material, but the connected output socket is Object.*
 
 ## Experiment 2: Object Mode versus Edit Mode
 
