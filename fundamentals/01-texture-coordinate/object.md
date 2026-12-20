@@ -4,9 +4,38 @@ The **Object** field of the **Texture Coordinate** node selects a reference obje
 
 ## Mathematical definition
 
-Let $W$ denote world coordinates and $R$ the reference object coordinate system. When the Object field is empty, $R$ is the shaded object's local frame; otherwise it is the selected reference object's frame.
+Let $S$ be the surface of the shaded mesh. Let $W$ denote the world coordinate system and $R$ the reference object coordinate system. When the **Object** field is empty, $R$ is the shaded object's local coordinate system; otherwise it is the selected reference object's coordinate system.
 
-Use column vectors and the convention ${}^W M_R$ for the matrix mapping coordinates from $R$ to $W$:
+For each point $P$ of $S$, let ${}^W\mathbf{p}$ and ${}^R\mathbf{p}$ denote the three-component column vectors of its coordinates in $W$ and $R$, respectively.
+
+The **Object** output socket of the **Texture Coordinate** node defines the mapping
+
+$$
+\mathbf{T}:S\longrightarrow\mathbb{R}^3,
+\qquad \mathbf{T}(P)={}^R\mathbf{p}.
+$$
+
+Our aim is to express $\mathbf{T}(P)$ in terms of the world coordinates ${}^W\mathbf{p}$ of $P$.
+
+Let $A$ be the invertible $3\times 3$ matrix of the linear part (rotation, scale and potentially shear) of the affine transformation from $R$ to $W$. Let $\mathbf{b}$ be the three-component translation vector, expressed in world coordinates. Then
+
+$$
+{}^W\mathbf{p}=A {}^R\mathbf{p}+\mathbf{b}.
+$$
+
+Subtract $\mathbf{b}$ from both sides and multiply by $A^{-1}$:
+
+$$
+{}^R\mathbf{p}=A^{-1}({}^W\mathbf{p}-\mathbf{b}).
+$$
+
+By the definition of $\mathbf{T}$,
+
+$$
+\boxed{\mathbf{T}(P)=A^{-1}({}^W\mathbf{p}-\mathbf{b})}.
+$$
+
+Equivalently, we can express the same transformation in homogeneous coordinates. Let $\mathbf{0}$ be the three-component zero column vector, and let ${}^W M_R$ be the $4\times 4$ matrix mapping homogeneous coordinates from $R$ to $W$:
 
 $$
 {}^W M_R=
@@ -16,24 +45,18 @@ A & \mathbf{b} \\
 \end{pmatrix}.
 $$
 
-Here $A$ is the invertible linear part (rotation, scale and potentially shear), $\mathbf{b}$ is the translation vector, and $\mathbf{0}$ is the three-component zero vector.
+The formula for the **Object** output in homogeneous coordinates is therefore
 
 $$
-{}^W\mathbf p=A {}^R\mathbf p+\mathbf b.
-$$
-
-Subtract translation and apply the inverse linear map:
-
-$$
-\boxed{\mathbf T(P)=A^{-1}({}^W\mathbf p-\mathbf b)}
-$$
-
-In homogeneous coordinates,
-
-$$
-\begin{pmatrix}\mathbf T(P)\\1\end{pmatrix}
+\begin{pmatrix}
+\mathbf{T}(P) \\
+1
+\end{pmatrix}
 =({}^W M_R)^{-1}
-\begin{pmatrix}{}^W\mathbf p\\1\end{pmatrix}.
+\begin{pmatrix}
+{}^W\mathbf{p} \\
+1
+\end{pmatrix}.
 $$
 
 There is no bounding-box normalization.
