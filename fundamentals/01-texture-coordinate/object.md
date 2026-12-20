@@ -168,6 +168,10 @@ $$
 
 Observation: after scaling, the plane appeared darker and its quadrant boundaries remained stationary. This corroborates inverse scaling qualitatively.
 
+![Default plane displaying Object coordinates after scaling the reference Empty by two](images/object-experiment-04-reference-scaling.webp)
+
+*Experiment 4. With the Empty at the origin and uniformly scaled by two, the four colour regions remain in their original positions. Compared with Experiment 1, the positive red and green components are reduced, as predicted.*
+
 ## Experiment 5: reference rotation
 
 Select the Empty in Object Mode, clear its scale (Alt+S) and rotate about global Z by 90 degrees (R Z 90), starting from zero rotation.
