@@ -132,25 +132,39 @@ Restore both mesh geometry and object transform before the following experiments
 
 ## Experiment 3: independent reference frame
 
-In Object Mode add Empty → Plain Axes at the world origin, with identity rotation and unit scale. Select the plane and assign the Empty in the Texture Coordinate Object field. Move the Empty using G Z -1.
+Use the restored default XY plane from Experiment 2. In Object Mode add an Empty (Plain Axes) at the world origin, with identity rotation and unit scale. Select the plane and assign the Empty in the **Object** field of the **Texture Coordinate** node. Move the Empty using G Z -1.
+
+Let $P$ be a point of the stationary plane with world coordinates $(x,y,0)^T$, and let $I$ be the $3\times 3$ identity matrix.
+
+Prediction:
 
 $$
-A=I,\quad\mathbf b=(0,0,-1)^T,\qquad
-\mathbf T(P)=(x,y,1)^T.
+A=I,\quad \mathbf{b}=(0,0,-1)^T,\qquad
+\mathbf{T}(P)=(x,y,1)^T.
 $$
 
-Observation: the stationary plane acquired a blue component. The coordinate field and mesh geometry can be transformed independently.
+Observation: the stationary plane acquired a blue component. Moving the reference object changed the values of the Object output at points of the unchanged plane.
+
+![Stationary default plane with blue component after moving the reference Empty down one unit](images/object-experiment-03-reference-translation.webp)
+
+*Experiment 3. The Empty is selected in the Object field of the Texture Coordinate node and lies one unit below the plane.*
 
 ## Experiment 4: reference scaling
 
-Select the Empty in Object Mode. Clear its location (Alt+G), then uniformly scale it by 2 from unit scale (S 2).
+Start with another fresh default XY plane with identity transform and assign **Generated Material** as configured in Experiment 3: its Texture Coordinate node has the Empty selected in the Object field, and its Object output socket is connected to the Surface input socket of the Material Output node.
+
+Select the Empty in Object Mode. Clear its location (Alt+G), returning it to the world origin. The blue component disappears. Then uniformly scale the Empty by 2 from unit scale (S 2).
+
+Let $P$ be a point of the plane with world coordinates $(x,y,0)^T$.
+
+Prediction:
 
 $$
-A=2I,\quad\mathbf b=0,\qquad
-\mathbf T(P)=(x/2,y/2,0)^T.
+A=2I,\quad \mathbf{b}=\mathbf{0},\qquad
+\mathbf{T}(P)=(x/2,y/2,0)^T.
 $$
 
-Observation: the plane appeared darker, its quadrant boundaries remained stationary and the blue component disappeared. This corroborates inverse scaling qualitatively.
+Observation: after scaling, the plane appeared darker and its quadrant boundaries remained stationary. This corroborates inverse scaling qualitatively.
 
 ## Experiment 5: reference rotation
 
