@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Change the browser-tab title and the article below for each new exercise. -->
+  <title>Change of basis</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #faf9f6;
+      --text: #25282b;
+      --muted: #565e65;
+      --accent: #285f76;
+      --rule: #d3d8d9;
+      --panel: #edf2f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #171b20;
+        --text: #e6e9eb;
+        --muted: #b6bec6;
+        --accent: #93c9de;
+        --rule: #3a454d;
+        --panel: #222c33;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1.075rem/1.7 "Charter", "Bitstream Charter", Georgia, serif;
+    }
+    main {
+      max-width: 48rem;
+      padding: 3.2rem 1.5rem 4rem;
+      margin: 0 auto;
+    }
+    header { margin-bottom: 2rem; }
+    h1, h2, h3 {
+      font-family: system-ui, sans-serif;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 .55rem; }
+    h2 { font-size: 1.28rem; margin: 2.05rem 0 .8rem; }
+    h3 { font-size: 1.06rem; margin: 1.5rem 0 .6rem; }
+    p { margin: .85em 0; }
+    header p { color: var(--muted); margin: .5rem 0 0; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+    a { color: var(--accent); text-underline-offset: .15em; }
+    .equation {
+      margin: 1.15rem 0;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .result {
+      background: var(--panel);
+      border-left: 3px solid var(--accent);
+      padding: .65rem 1rem;
+      margin: 1.35rem 0;
+    }
+    .result > :first-child { margin-top: 0; }
+    .result > :last-child { margin-bottom: 0; }
+    .note { color: var(--muted); }
+    mjx-container[display="true"] { margin: .4em 0 !important; }
+    @media (max-width: 500px) {
+      main { padding: 2rem 1rem 3rem; }
+      body { font-size: 1rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --background: white; --text: black;
+        --muted: #333; --accent: #333; --rule: #ccc; --panel: #f4f4f4; }
+      main { max-width: none; padding: 0; }
+      body { font-size: 11pt; }
+      h1, h2, h3 { break-after: avoid; }
+      .equation, .result { break-inside: avoid; }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <!-- BEGIN EXERCISE: replace this article, retaining the surrounding HTML. -->
+    <article>
+      <header>
+        <h1>Change of basis</h1>
+        <p>Derive the matrix that transforms the coordinates of a vector from one basis to another.</p>
+      </header>
+
+      <section>
+        <h2>1. Two bases of a vector space</h2>
+        <p>Let \(V\) be an \(n\)-dimensional vector space over \(\mathbb R\), where \(n\geq 1\). Let</p>
+        <div class="equation">\[
+          B=(\mathbf e_1,\ldots,\mathbf e_n)
+        \]</div>
+        <p>be the old ordered basis, and let</p>
+        <div class="equation">\[
+          C=(\mathbf f_1,\ldots,\mathbf f_n)
+        \]</div>
+        <p>be the new ordered basis.</p>
+      </section>
+
+      <section>
+        <h2>2. Coordinate mappings</h2>
+        <p>For each \(\mathbf v\in V\), there exist unique real numbers \(b_1,\ldots,b_n\) such that</p>
+        <div class="equation">\[
+          \mathbf v=\sum_{i=1}^{n} b_i\mathbf e_i.
+        \]</div>
+        <p>Define the coordinate mapping \(\Phi_B:V\longrightarrow\mathbb R^n\) associated with \(B\) by</p>
+        <div class="equation">\[
+          \Phi_B(\mathbf v)=[\mathbf v]_B=
+          \begin{pmatrix}
+          b_1\\
+          \vdots\\
+          b_n
+          \end{pmatrix}.
+        \]</div>
+        <p>Similarly, let \(c_1,\ldots,c_n\) be the unique real numbers satisfying</p>
+        <div class="equation">\[
+          \mathbf v=\sum_{j=1}^{n} c_j\mathbf f_j.
+        \]</div>
+        <p>Define \(\Phi_C:V\longrightarrow\mathbb R^n\) by</p>
+        <div class="equation">\[
+          \Phi_C(\mathbf v)=[\mathbf v]_C=
+          \begin{pmatrix}
+          c_1\\
+          \vdots\\
+          c_n
+          \end{pmatrix}.
+        \]</div>
+        <p>Both coordinate mappings are linear isomorphisms.</p>
+      </section>
+
+      <section>
+        <h2>3. Definition of change of basis</h2>
+        <p>We want to transform the coordinates of a vector in the old basis \(B\) into the coordinates of the <em>same vector</em> in the new basis \(C\).</p>
+        <p>Define the change-of-basis mapping \(\Psi_{B\to C}:\mathbb R^n\longrightarrow\mathbb R^n\) by</p>
+        <div class="equation result">\[
+          \boxed{\Psi_{B\to C}=\Phi_C\circ\Phi_B^{-1}.}
+        \]</div>
+        <p>The composition first recovers the vector from its old coordinates and then computes its new coordinates:</p>
+        <div class="equation">\[
+          \mathbb R^n
+          \xrightarrow{\ \Phi_B^{-1}\ } V
+          \xrightarrow{\ \Phi_C\ } \mathbb R^n
+        \]</div>
+        <div class="equation">\[
+          [\mathbf v]_B\longmapsto
+          \mathbf v\longmapsto
+          [\mathbf v]_C.
+        \]</div>
+        <p>Since \(\Psi_{B\to C}\) is linear, it has a matrix representation with respect to the standard bases of its domain and codomain. Denote that matrix by \({}^{C}M_B\). We call it the <strong>change-of-basis matrix from \(B\) to \(C\)</strong>.</p>
+        <div class="equation result">\[
+          \boxed{[\mathbf v]_C={}^{C}M_B[\mathbf v]_B.}
+        \]</div>
+      </section>
+
+      <section>
+        <h2>4. Derivation of the matrix columns</h2>
+        <p>Apply the last equation to the first vector of the old basis, \(\mathbf e_1\):</p>
+        <div class="equation">\[
+          [\mathbf e_1]_C={}^{C}M_B[\mathbf e_1]_B.
+        \]</div>
+        <p>But</p>
+        <div class="equation">\[
+          [\mathbf e_1]_B=
+          \begin{pmatrix}
+          1\\
+          0\\
+          \vdots\\
+          0
+          \end{pmatrix}.
+        \]</div>
+        <p>For \(n=1\) this column consists of the single entry \(1\). Multiplication by this coordinate vector selects the first column of \({}^{C}M_B\). Therefore the first column is \([\mathbf e_1]_C\).</p>
+        <p>Repeating this argument for each vector of the old basis gives</p>
+        <div class="equation result">\[
+          \boxed{{}^{C}M_B=
+          \begin{pmatrix}
+          [\mathbf e_1]_C &amp; \cdots &amp; [\mathbf e_n]_C
+          \end{pmatrix}.}
+        \]</div>
+        <p><strong>The columns of the change-of-basis matrix are the coordinate vectors of the old basis vectors in the new basis.</strong></p>
+      </section>
+    </article>
+    <!-- END EXERCISE -->
+    <noscript><p class="note">Enable JavaScript to render the mathematical notation.</p></noscript>
+  </main>
+</body>
+</html>
+

@@ -174,6 +174,8 @@ Observation: after scaling, the plane appeared darker and its quadrant boundarie
 
 ## Experiment 5: reference rotation
 
+For a refresher on the direction and columns of a change-of-basis matrix, see the independent mathematical exercise [Change of basis](../mathematics/change-of-basis.html) (download and open in a browser).
+
 Select the Empty in Object Mode, clear its scale (Alt+S) and rotate about global Z by 90 degrees (R Z 90), starting from zero rotation.
 
 $$
