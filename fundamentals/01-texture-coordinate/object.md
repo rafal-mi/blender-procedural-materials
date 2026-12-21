@@ -174,9 +174,21 @@ Observation: after scaling, the plane appeared darker and its quadrant boundarie
 
 ## Experiment 5: reference rotation
 
+Continue with the plane, material and Empty from Experiment 4.
+
 For a refresher on the direction and columns of a change-of-basis matrix, see the independent mathematical exercise [Change of basis](../mathematics/change-of-basis.html) (download and open in a browser).
 
 Select the Empty in Object Mode, clear its scale (Alt+S) and rotate about global Z by 90 degrees (R Z 90), starting from zero rotation.
+
+Let $B_W=(\mathbf{w}_1,\mathbf{w}_2,\mathbf{w}_3)$ be the world basis and $B_R=(\mathbf{r}_1,\mathbf{r}_2,\mathbf{r}_3)$ the basis of the Empty's coordinate system after rotation. The Empty's positive X axis points along the world's positive Y axis, its positive Y axis points along the world's negative X axis, and its positive Z axis is unchanged. Therefore
+
+$$
+\mathbf{r}_1=\mathbf{w}_2,\qquad
+\mathbf{r}_2=-\mathbf{w}_1,\qquad
+\mathbf{r}_3=\mathbf{w}_3.
+$$
+
+The matrix $A$ changes vector coordinates from the old basis $B_R$ to the new basis $B_W$. Its columns are the vectors of $B_R$ expressed in $B_W$. Thus
 
 $$
 A=
@@ -184,10 +196,51 @@ A=
 0 & -1 & 0 \\
 1 & 0 & 0 \\
 0 & 0 & 1
-\end{pmatrix},
-\quad A^{-1}=A^T,
-\qquad \mathbf T(P)=(y,-x,0)^T.
+\end{pmatrix}.
 $$
+
+For the reverse change of basis, express the world basis vectors in the reference basis:
+
+$$
+\mathbf{w}_1=-\mathbf{r}_2,\qquad
+\mathbf{w}_2=\mathbf{r}_1,\qquad
+\mathbf{w}_3=\mathbf{r}_3.
+$$
+
+Consequently,
+
+$$
+A^{-1}=
+\begin{pmatrix}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 1
+\end{pmatrix}.
+$$
+
+No memorized rotation-matrix formula is needed. Both matrices follow directly from the definition of a change of basis.
+
+The Empty remains at the world origin, so $\mathbf{b}=\mathbf{0}$. Let $P$ be a point of the unchanged plane with world coordinates $(x,y,0)^T$.
+
+Prediction:
+
+$$
+\mathbf{T}(P)=
+A^{-1}
+\begin{pmatrix}
+x\\
+y\\
+0
+\end{pmatrix}
+=
+\begin{pmatrix}
+y\\
+-x\\
+0
+\end{pmatrix}.
+$$
+
+Viewed from above with positive X to the right and positive Y upwards:
 
 | World quadrant | Predicted visible colour |
 |---|---|
@@ -196,7 +249,11 @@ $$
 | Lower left | Green |
 | Lower right | Black |
 
-Observation: the colour field rotated counterclockwise by 90 degrees with the geometry stationary. The four regions agreed with the prediction.
+Observation: the colours rotated counterclockwise by 90 degrees while the plane remained stationary. The four regions agreed with the prediction.
+
+![Object coordinates on the stationary plane after the reference Empty is rotated by 90 degrees about Z](images/object-experiment-05-reference-rotation.webp)
+
+*Experiment 5. Rotating the reference Empty changes the coordinates returned by the Object output socket without moving the plane.*
 
 ## Conclusion
 
