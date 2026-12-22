@@ -10,12 +10,12 @@ Let $B_R=(\mathbf{r}_1,\mathbf{r}_2,\mathbf{r}_3)$ be the basis of the camera ob
 
 As in the [Object chapter](object.md), let $A$ be the change-of-basis matrix from the **old basis** $B_R$ to the **new basis** $B_W$. Its columns are the camera object's basis vectors expressed in the world basis:
 
-$
+$$
 A=
 \begin{pmatrix}
 \lbrack\mathbf{r}_1\rbrack_{B_W} & \lbrack\mathbf{r}_2\rbrack_{B_W} & \lbrack\mathbf{r}_3\rbrack_{B_W}
 \end{pmatrix}.
-$
+$$
 
 Here $\lbrack\mathbf{r}_i\rbrack_{B_W}$ denotes the coordinate column vector of the $i$-th camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
 
