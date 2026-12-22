@@ -13,11 +13,11 @@ As in the [Object chapter](object.md), let $A$ be the change-of-basis matrix fro
 $
 A=
 \begin{pmatrix}
-[\mathbf{r}_1]_{B_W} & [\mathbf{r}_2]_{B_W} & [\mathbf{r}_3]_{B_W}
+\lbrack\mathbf{r}_1\rbrack_{B_W} & \lbrack\mathbf{r}_2\rbrack_{B_W} & \lbrack\mathbf{r}_3\rbrack_{B_W}
 \end{pmatrix}.
 $
 
-Here $[\mathbf{r}_i]_{B_W}$ denotes the coordinate column vector of the $i$-th camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
+Here $\lbrack\mathbf{r}_i\rbrack_{B_W}$ denotes the coordinate column vector of the $i$-th camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
 
 Let $\mathbf{b}$ be the world coordinate vector of the camera's origin. Then
 
