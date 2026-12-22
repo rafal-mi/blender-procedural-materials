@@ -17,7 +17,7 @@ A=
 \end{pmatrix}.
 $$
 
-Here $\lbrack\mathbf{r}_i\rbrack_{B_W}$ denotes the coordinate column vector of the $i$-th camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
+Each bracketed expression denotes the coordinate column vector of the indicated camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
 
 Let $\mathbf{b}$ be the world coordinate vector of the camera's origin. Then
 
