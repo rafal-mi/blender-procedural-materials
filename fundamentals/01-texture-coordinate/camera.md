@@ -6,7 +6,20 @@ We study an ordinary mesh viewed through the active scene camera in Material Pre
 
 Let $S$ denote the surface of the mesh, $W$ the world coordinate system and $R$ the local coordinate system of the camera object. For a point $P$ of $S$, let $P$'s world and camera-object coordinate vectors be ${}^W\mathbf{p}$ and ${}^R\mathbf{p}$, respectively.
 
-As in the [Object chapter](object.md), let $A$ be the change-of-basis matrix from the camera object's basis to the world basis and let $\mathbf{b}$ be the world coordinate vector of the camera's origin. Then
+Let $B_R=(\mathbf{r}_1,\mathbf{r}_2,\mathbf{r}_3)$ be the basis of the camera object's local coordinate system and $B_W=(\mathbf{w}_1,\mathbf{w}_2,\mathbf{w}_3)$ the basis of the world coordinate system.
+
+As in the [Object chapter](object.md), let $A$ be the change-of-basis matrix from the **old basis** $B_R$ to the **new basis** $B_W$. Its columns are the camera object's basis vectors expressed in the world basis:
+
+$
+A=
+\begin{pmatrix}
+[\mathbf{r}_1]_{B_W} & [\mathbf{r}_2]_{B_W} & [\mathbf{r}_3]_{B_W}
+\end{pmatrix}.
+$
+
+Here $[\mathbf{r}_i]_{B_W}$ denotes the coordinate column vector of the $i$-th camera-object basis vector in the world basis. Consequently, $A^{-1}$ changes vector coordinates in the opposite direction, from $B_W$ to $B_R$.
+
+Let $\mathbf{b}$ be the world coordinate vector of the camera's origin. Then
 
 $$
 {}^R\mathbf{p}=A^{-1}({}^W\mathbf{p}-\mathbf{b}).
