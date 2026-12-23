@@ -2,17 +2,27 @@
 
 ## Mathematical definition
 
-We study a perspective camera in Material Preview in camera view. In Blender, set the camera's object Scale X, Y and Z to 1 (unit scale), and set Shift X and Shift Y in Camera Data Properties → Lens to 0 (zero lens shift). The latter means that the camera frame is centred on the optical axis, the line through the camera origin in the direction in which the camera looks.
+We study a perspective camera in Material Preview in camera view. In Blender, set the camera's object Scale X, Y and Z to 1 (unit scale), and set Shift X and Shift Y in Camera Data Properties → Lens to 0 (zero lens shift).
 
-Let $O$ denote the camera origin and let $\mathbf{f}$ denote the unit vector pointing in the viewing direction. For a point $P$, let $Z$ denote its depth, defined by the Euclidean inner product
+As in the [Camera chapter](camera.md#depth), let $O$ denote the camera origin, and let $\mathbf h$, $\mathbf u$ and $\mathbf f$ be the Right, Up and Forward unit vectors, respectively. Let $S$ denote the surface of an ordinary mesh lying entirely in front of the camera.
+
+For each point $P$ of $S$, let $X,Y,Z$ denote the coordinates returned by the **Camera** output socket. In the orthonormal basis $(\mathbf h,\mathbf u,\mathbf f)$, they are
 
 $$
-Z=\langle\overrightarrow{OP},\mathbf{f}\rangle.
+\begin{pmatrix}
+X\\
+Y\\
+Z
+\end{pmatrix}
+=
+\begin{pmatrix}
+\langle\overrightarrow{OP},\mathbf h\rangle\\
+\langle\overrightarrow{OP},\mathbf u\rangle\\
+\langle\overrightarrow{OP},\mathbf f\rangle
+\end{pmatrix}.
 $$
 
-Depth is the signed distance from the plane through $O$ perpendicular to the viewing direction, not the distance from $O$ to $P$. It is positive for points in front of the camera.
-
-Let $S$ denote the surface of an ordinary mesh lying entirely in front of the camera. For each point $P$ of $S$, let $X,Y,Z$ be the three components of the [Camera](camera.md) output at $P$: horizontal position, vertical position and depth, respectively. All coordinates in the following derivation are in this camera coordinate system, whose third axis points in the direction of $\mathbf{f}$.
+In particular, $Z$ is the signed depth defined in the Camera chapter, and $Z>0$ for every point of $S$. We use this coordinate system with origin $O$ throughout the derivation.
 
 ### Perspective projection
 
