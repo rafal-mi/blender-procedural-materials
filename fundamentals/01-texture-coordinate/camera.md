@@ -41,7 +41,7 @@ $$
 {}^R\mathbf{p}=A^{-1}({}^W\mathbf{p}-\mathbf{b}).
 $$
 
-The **Camera** output socket of the **Texture Coordinate** node uses a coordinate system with the camera's local X and Y directions but with the third direction reversed: positive depth is in the direction in which the camera looks.
+The **Camera** output socket of the **Texture Coordinate** node uses a coordinate system with the camera's local X and Y directions but with the third direction reversed: positive depth is in the direction in which the camera looks. This convention is explicit in the [EEVEE Camera coordinate implementation](https://fossies.org/dox/blender-5.2.4/eevee__nodetree__lib_8bsl_8hh_source.html).
 
 Let $D$ denote the matrix that reverses the sign of the third component:
 
@@ -78,7 +78,7 @@ $$
 \end{pmatrix}.
 $$
 
-In particular, $T_3(P)$ is the signed depth along the Forward direction, rather than the distance from $O$ to $P$. The third direction is reversed relative to the camera-object basis, so $(\mathbf h,\mathbf u,\mathbf f)$ is left-handed. This sign reversal is also explicit in the [EEVEE Camera coordinate implementation](https://fossies.org/dox/blender-5.2.4/eevee__nodetree__lib_8bsl_8hh_source.html).
+In particular, $T_3(P)$ is the signed depth along the Forward direction, rather than the distance from $O$ to $P$.
 
 These are three-dimensional coordinates, not projected two-dimensional image coordinates. The experiments below test the model in two camera configurations.
 
