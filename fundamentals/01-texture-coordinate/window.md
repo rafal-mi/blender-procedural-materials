@@ -35,7 +35,7 @@ Let $Q$ denote the intersection of the ray from $O$ through $P$ with $\Pi$. The 
 
 ![Similar triangles in the XZ and YZ coordinate planes](images/window-perspective-projection.svg)
 
-The two drawings show the orthogonal projections of $P$ and $Q$ onto the XZ and YZ coordinate planes. Their right triangles have a common angle at $O$ and are similar. The diagram shows positive horizontal and vertical coordinates for illustration. Similarity gives the proportionality of lengths; using signed coordinates, the relations also hold for negative or zero coordinates:
+The two drawings show the orthogonal projections of $P$ and $Q$ onto the XZ and YZ coordinate planes. In the upper drawing, the small green right triangle and the large blue right triangle are similar because they share the angle at $O$. Their corresponding legs have lengths $d$ and $Z$, and $|q_x|$ and $|X|$. In the lower drawing, the small green right triangle and the large blue right triangle are likewise similar, with corresponding legs of lengths $d$ and $Z$, and $|q_y|$ and $|Y|$. We are not comparing triangles from different drawings. The diagram shows positive horizontal and vertical coordinates; for negative coordinates the same ratios hold with the appropriate sign. When a coordinate is zero, its projection is also zero. Thus:
 
 $$
 q_x=\frac{dX}{Z},
