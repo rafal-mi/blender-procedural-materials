@@ -13,8 +13,7 @@ $$
 X\\
 Y\\
 Z
-\end{pmatrix}
-=
+\end{pmatrix} =
 \begin{pmatrix}
 \langle\overrightarrow{OP},\mathbf h\rangle\\
 \langle\overrightarrow{OP},\mathbf u\rangle\\
