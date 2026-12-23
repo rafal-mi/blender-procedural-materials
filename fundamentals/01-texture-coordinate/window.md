@@ -2,13 +2,39 @@
 
 ## Mathematical definition
 
-We study an ordinary mesh in front of a perspective camera with zero lens shift and unit scale, in Material Preview in camera view.
+We study a perspective camera in Material Preview in camera view. In Blender, set the camera's object Scale X, Y and Z to 1 (unit scale), and set Shift X and Shift Y in Camera Data Properties → Lens to 0 (zero lens shift). The latter means that the camera frame is centred on the optical axis, the line through the camera origin in the direction in which the camera looks.
 
-Let $S$ denote the surface of the mesh. For a point $P$ of $S$, let $X,Y,Z$ be the three components of the [Camera](camera.md) output at $P$, where $Z>0$ is the positive depth.
+Let $O$ denote the camera origin and let $\mathbf{f}$ denote the unit vector pointing in the viewing direction. For a point $P$, let $Z$ denote its depth, defined by the Euclidean inner product
 
-Choose an image plane perpendicular to the viewing direction at a distance $d>0$ from the camera origin. In these camera coordinates, the image plane has third coordinate $d$. Let $Q$ be the intersection of the ray from the camera origin through $P$ with that plane.
+$$
+Z=\langle\overrightarrow{OP},\mathbf{f}\rangle.
+$$
 
-By similarity of triangles, the coordinates of $Q$ are
+Depth is the signed distance from the plane through $O$ perpendicular to the viewing direction, not the distance from $O$ to $P$. It is positive for points in front of the camera.
+
+Let $S$ denote the surface of an ordinary mesh lying entirely in front of the camera. For each point $P$ of $S$, let $X,Y,Z$ be the three components of the [Camera](camera.md) output at $P$: horizontal position, vertical position and depth, respectively. All coordinates in the following derivation are in this camera coordinate system, whose third axis points in the direction of $\mathbf{f}$.
+
+### Perspective projection
+
+The image we mean is the two-dimensional image the camera is intended to render. To describe its geometry, choose an auxiliary plane perpendicular to the optical axis at a distance $d>0$ in front of $O$. Let $\Pi$ denote this image plane:
+
+$$
+\Pi=\mathbb R\times\mathbb R\times\{d\}.
+$$
+
+Let $Q$ denote the intersection of the ray from $O$ through $P$ with $\Pi$. The point $Q$ is the perspective projection of $P$ onto $\Pi$. Let $q_x,q_y$ denote its first two coordinates.
+
+![Similar triangles in the XZ and YZ coordinate planes](images/window-perspective-projection.svg)
+
+The two drawings show the orthogonal projections of $P$ and $Q$ onto the XZ and YZ coordinate planes. Their right triangles have a common angle at $O$ and are similar. The diagram shows positive horizontal and vertical coordinates for illustration. Similarity gives the proportionality of lengths; using signed coordinates, the relations also hold for negative or zero coordinates:
+
+$$
+q_x=\frac{dX}{Z},
+\qquad
+q_y=\frac{dY}{Z}.
+$$
+
+The coordinates of $Q$ are therefore
 
 $$
 \begin{pmatrix}
@@ -18,11 +44,19 @@ d
 \end{pmatrix}.
 $$
 
-Let $a>0$ and $b>0$ be the half-width and half-height of the camera frame in the chosen image plane. The camera frame is the rectangle
+### The camera frame and normalization
+
+The camera frame is the rectangle in $\Pi$ that bounds the part of the projection included in the rendered image. Its sides are parallel to the camera's local X and Y axes. With zero lens shift its centre is $(0,0,d)^T$, the intersection of the optical axis with $\Pi$.
+
+Perpendicularity alone determines the image plane at distance $d$, but not the orientation of a rectangle within it. Rotating the frame about the optical axis would leave $\Pi$ unchanged while changing the horizontal and vertical directions of the frame.
+
+Let $a>0$ and $b>0$ be the half-width and half-height of the camera frame in $\Pi$. They are determined by the camera's field of view and frame proportions at the chosen distance $d$. The camera frame is the rectangle
 
 $$
 [-a,a]\times[-b,b]\times\{d\}.
 $$
+
+The choice of $d$ is arbitrary: changing $d$ while keeping the camera settings fixed scales both half-extents in the same proportion. Thus the normalized coordinates do not depend on this choice.
 
 Normalize the horizontal and vertical intervals to $[0,1]$. Our mathematical model for the **Window** output socket of the **Texture Coordinate** node is the mapping
 
@@ -56,7 +90,7 @@ Unlike the Camera mapping, the perspective Window mapping is not an affine trans
 
 Start with a fresh default XY plane with identity transform. Create and assign **Window Material**. Connect the **Window** output socket of the **Texture Coordinate** node directly to the **Surface** input socket of the **Material Output** node. Leave From Instancer disabled.
 
-Use the same perspective camera configuration as in Experiment 1 of the Camera chapter: camera location $(0,0,3)^T$, all rotation angles zero and unit scale. Use zero lens shift. Enter camera view (Numpad 0) and switch to Material Preview.
+Use the same perspective camera configuration as in Experiment 1 of the Camera chapter: camera location $(0,0,3)^T$, all rotation angles zero and unit scale. Set Shift X and Shift Y to zero. Enter camera view (Numpad 0) and switch to Material Preview.
 
 Prediction: red increases from left to right and green increases from bottom to top of the camera frame; no blue is expected.
 
@@ -124,4 +158,4 @@ Observation: the plane extends beyond all four edges of the camera frame. The gr
 
 The experiments corroborate the model qualitatively and test the third component within a numerical tolerance. Other camera projections, lens shifts, numerical checks of the first two components, and arbitrary viewport views are deferred.
 
-Reference: [Blender Texture Coordinate node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html).
+References: [Blender Texture Coordinate node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html), [Blender camera settings](https://docs.blender.org/manual/en/latest/render/cameras.html).
