@@ -9,6 +9,7 @@ For a surface $S$, the node supplies vector fields $T:S\to\mathbb R^3$.
 - [UV](uv.md): the default plane's UV mapping and its independent modification.
 - [Camera](camera.md): camera-space position and positive depth.
 - [Window](window.md): normalized perspective projection onto the camera frame.
+- [Reflection](reflection.md): reflected viewing direction in world coordinates.
 
 Create a default XY plane, delete Principled BSDF and connect the socket directly to Material Output → Surface. Blender implicitly converts vector to colour and then emission. Material Preview visualizes the field, not individual numerical values. Colour management and negative components limit this method.
 
