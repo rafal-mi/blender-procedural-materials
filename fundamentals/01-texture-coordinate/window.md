@@ -57,8 +57,6 @@ $$
 
 The camera frame is the rectangle in $\Pi$ that bounds the part of the projection included in the rendered image. Its sides are parallel to the camera's local X and Y axes. With zero lens shift its centre is $(0,0,d)^T$, the intersection of the optical axis with $\Pi$.
 
-Perpendicularity alone determines the image plane at distance $d$, but not the orientation of a rectangle within it. Rotating the frame about the optical axis would leave $\Pi$ unchanged while changing the horizontal and vertical directions of the frame.
-
 Let $a>0$ and $b>0$ be the half-width and half-height of the camera frame in $\Pi$. They are determined by the camera's field of view and frame proportions at the chosen distance $d$. The camera frame is the rectangle
 
 $$
