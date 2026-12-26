@@ -63,9 +63,19 @@ $$
 [-a,a]\times[-b,b]\times\{d\}.
 $$
 
-The choice of $d$ is arbitrary: changing $d$ while keeping the camera settings fixed scales both half-extents in the same proportion. Thus the normalized coordinates do not depend on this choice.
+Let $u$ and $v$ be the **normalized coordinates** of $Q$: the horizontal and vertical coordinates measured from the left and bottom edges of the camera frame, respectively, in units of its full width $2a$ and full height $2b$.
 
-Normalize the horizontal and vertical intervals to $[0,1]$. Our mathematical model for the **Window** output socket of the **Texture Coordinate** node is the mapping
+$$
+u=\frac{q_x+a}{2a},
+\qquad
+v=\frac{q_y+b}{2b}.
+$$
+
+These affine functions map the intervals $[-a,a]$ and $[-b,b]$ onto $[0,1]$, respectively. Outside those intervals the same formulas apply, without clamping.
+
+The choice of $d$ is arbitrary: changing $d$ while keeping the camera settings fixed scales $q_x,q_y,a,b$ in the same proportion. Thus $u$ and $v$ do not depend on this choice.
+
+Substituting the perspective projection formulas for $q_x$ and $q_y$, our mathematical model for the **Window** output socket of the **Texture Coordinate** node is the mapping
 
 $$
 \mathbf{T}:S\longrightarrow\mathbb R^3
