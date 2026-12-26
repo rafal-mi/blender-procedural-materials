@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+<title id="title">Reflection of a unit incident direction</title><desc id="desc">The left drawing shows the ray from camera origin O to P and the reflected ray. The right drawing shows the same incident and reflection directions with their tails at P and the two orthogonal components of the incident direction.</desc>
+<defs><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#255caa"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#087e6b"/></marker><marker id="dark" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#425c73"/></marker><marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b45309"/></marker></defs>
+<rect x="1" y="1" width="798" height="358" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b42">
+<path d="M398 22 V338" stroke="#cbd5e1"/>
+<text x="24" y="35" font-size="19" font-weight="bold">Incident and reflected rays</text>
+<path d="M25 206 H373" stroke="#657890" stroke-width="2"/><text x="25" y="235" fill="#526278">Reflection plane</text>
+<path d="M196 206 V85" stroke="#425c73" stroke-width="2.5" marker-end="url(#dark)"/><text x="207" y="86" font-weight="bold">n</text>
+<path d="M65 92 L196 206" stroke="#255caa" stroke-width="3" marker-end="url(#blue)"/>
+<path d="M196 206 L327 92" stroke="#087e6b" stroke-width="3" marker-end="url(#green)"/>
+<circle cx="65" cy="92" r="4" fill="#172b42"/><circle cx="196" cy="206" r="4" fill="#172b42"/>
+<text x="47" y="86" font-weight="bold">O</text><text x="201" y="230" font-weight="bold">P</text>
+<text x="99" y="112" fill="#255caa" font-weight="bold">i</text><text x="318" y="76" fill="#087e6b" font-weight="bold">T(P)</text>
+<path d="M195 158 A48 48 0 0 0 160 174 M197 158 A48 48 0 0 1 232 174" fill="none" stroke="#657890" stroke-width="1.5"/>
+<text x="99" y="290" fill="#526278">Equal angles with the normal</text>
+<text x="420" y="35" font-size="19" font-weight="bold">Vector decomposition at P</text>
+<path d="M423 206 H773" stroke="#657890" stroke-width="2"/>
+<path d="M550 206 V85" stroke="#425c73" stroke-width="2.5" marker-end="url(#dark)"/><text x="533" y="80" font-weight="bold">n</text>
+<path d="M550 206 L681 92" stroke="#087e6b" stroke-width="3" marker-end="url(#green)"/><text x="688" y="89" fill="#087e6b" font-weight="bold">T(P)</text>
+<path d="M550 206 L681 320" stroke="#255caa" stroke-width="3" marker-end="url(#blue)"/><text x="692" y="323" fill="#255caa" font-weight="bold">i</text>
+<path d="M550 206 H681" stroke="#b45309" stroke-width="3" marker-end="url(#orange)"/><text x="611" y="197" fill="#b45309" font-weight="bold">i∥</text>
+<path d="M550 206 V320" stroke="#b45309" stroke-width="3" marker-end="url(#orange)"/><text x="522" y="270" fill="#b45309" font-weight="bold">i⊥</text>
+<path d="M550 320 H681 V92" fill="none" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.5"/>
+<path d="M681 92 H550" fill="none" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.5"/>
+<circle cx="550" cy="206" r="4" fill="#172b42"/><text x="531" y="229" font-weight="bold">P</text>
+</g></svg>
