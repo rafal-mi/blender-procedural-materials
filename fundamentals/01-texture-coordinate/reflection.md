@@ -101,7 +101,7 @@ $$
 T_3(P)=\frac{2}{\sqrt{x^2+y^2+4}}.
 $$
 
-The white region consists of points for which
+The Greater Than node returns 1 (displayed as white) when its first input exceeds the threshold, and 0 (displayed as black) otherwise. Thus a point $P$ of the plane is predicted to be white if and only if
 
 $$
 T_3(P)>0.99.
