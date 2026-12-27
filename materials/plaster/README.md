@@ -220,21 +220,21 @@ The screenshots are unmodified Material Preview observations, not final renders.
 
 Let $p=(0,0,0)$ be the centre of the plane and let the point light be at $\mathbf q=(-1,0,z)$, in metres. The distance from the centre to the light is $r=\sqrt{1+z^2}$ (with coordinates expressed numerically in metres). The unit vector towards the light at any surface point $p$ is
 
-$
+```math
 \mathbf l(p)=\frac{\mathbf q-p}{\|\mathbf q-p\|}.
-$
+```
 
 At the centre, the nominal elevation above the plane is
 
-$
+```math
 \alpha=\arctan\frac{z}{1\,\mathrm m}.
-$
+```
 
 For an ideal isotropic point source with radiant intensity $I$, the diffuse irradiance at $p$ is given by the cosine and inverse-square laws:
 
-$
+```math
 E(p)=\frac{I}{\|\mathbf q-p\|^2}\max(0,\langle\mathbf n(p),\mathbf l(p)\rangle).
-$
+```
 
 For an ideal Lambertian surface with diffuse reflectance $\rho$, outgoing diffuse radiance is $\rho E(p)/\pi$. In this simplified shading model, $\mathbf n(p)$ denotes the unit shading normal, perturbed by the Bump node. It need not equal the true geometric normal. The Principled BSDF is more complex than this idealized model.
 
